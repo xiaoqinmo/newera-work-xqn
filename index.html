@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Windows 95 模拟器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 启动画面 -->
+  <div id="boot-screen">
+    <div class="logo95" id="boot-logo">
+      <div class="w95-box">
+        <h1>WINDOWS&nbsp;95</h1>
+        <p>Microsoft Corporation</p>
+      </div>
+    </div>
+    <div class="boot-log" id="boot-log"></div>
+  </div>
+
+  <!-- 桌面 -->
+  <div id="desktop">
+    <div id="desktop-icons"></div>
+  </div>
+
+  <!-- 任务栏 -->
+  <div id="taskbar">
+    <div id="start-btn" class="raised">
+      <div class="win-logo"><span></span><span></span><span></span><span></span></div>
+      <span>开始</span>
+    </div>
+    <div class="taskbar-sep"></div>
+    <div id="taskbar-items"></div>
+    <div id="clock">--:--</div>
+  </div>
+
+  <!-- 开始菜单 -->
+  <div id="start-menu">
+    <div class="sm-banner"><div class="banner-stripe"></div><span>Windows 95</span></div>
+    <ul id="start-menu-list"></ul>
+  </div>
+
+  <!-- 对话框遮罩（用于全屏对话框） -->
+  <div class="dialog-overlay" id="dialog-overlay"></div>
+
+  <!-- 注销画面 -->
+  <div id="lock-screen">
+    <h1>请注销</h1>
+    <p id="lock-msg">正在准备注销…</p>
+    <div class="boot-continue">Windows 95 — 模拟版</div>
+  </div>
+
+  <!-- 关机画面 -->
+  <div id="shutdown-screen">
+    <h2>现在可以安全关闭您的计算机了</h2>
+    <p id="shutdown-msg">（按 Enter 重新开机）</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
