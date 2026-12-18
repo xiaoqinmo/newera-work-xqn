@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#008080">
+<title>Windows 95 Terminal</title>
+<style>
+:root{
+  --w95-gray:#c0c0c0;
+  --w95-light:#dfdfdf;
+  --w95-shadow:#808080;
+  --w95-dark:#404040;
+  --w95-black:#000000;
+  --w95-white:#ffffff;
+  --w95-blue:#000080;
+  --w95-active-blue:#1084d0;
+  --w95-desktop:#008080;
+  --w95-font:'Tahoma','MS Sans Serif','Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--w95-black);}
+body{font-family:var(--w95-font);}
+
+/* ---------- Boot Screen ---------- */
+#boot{
+  position:fixed;inset:0;background:#000;z-index:1000;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  color:#ccc;font-family:'Courier New',monospace;font-size:14px;
+}
+#boot .boot-logo{
+  width:64px;height:64px;margin-bottom:20px;
+  background:linear-gradient(135deg,#000080,#0000cd 60%,#1084d0);
+  border:2px solid #fff;position:relative;
+  box-shadow:4px 4px 0 #808080;
+}
+#boot .boot-logo::before{
+  content:'';position:absolute;inset:6px;
+  border:2px solid #000;
+}
+#boot .boot-logo::after{
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:36px;height:36px;background:conic-gradient(from 0deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);
+}
+#boot .boot-lines{
+  margin-top:18px;color:#888;font-size:12px;line-height:1.7;
+  text-align:center;white-space:pre;
+}
+#boot .boot-bar{
+  margin-top:24px;width:240px;height:12px;border:2px inset #808080;background:#000;position:relative;overflow:hidden;
+}
+#boot .boot-bar-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:repeating-linear-gradient(90deg,#008080 0 8px,#004040 8px 16px);
+}
+#boot .boot-version{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#555;font-size:11px;}
+
+/* ---------- Desktop ---------- */
+#desktop{
+  position:fixed;inset:0;background:var(--w95-desktop);z-index:1;
+  display:flex;align-direction:column;overflow:hidden;
+}
+
+/* desktop icons */
+#icons{
+  position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:16px;z-index:2;
+}
+.dicon{
+  width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:#fff;cursor:pointer;user-select:none;outline:none;
+}
+.dicon .dico{
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+}
+.dicon span{
+  font-size:11px;text-shadow:1px 1px 0 #000;padding:0 3px;line-height:1.2;
+}
+.dicon:focus span,.dicon.selected span{
+  background:var(--w95-active-blue);outline:1px dotted #fff;
+}
+.dicon .mono{
+  width:32px;height:32px;background:#000;border:2px solid #c0c0c0;
+  display:flex;align-items:center;justify-content:center;color:#0f0;
+  font-family:'Courier New',monospace;font-size:13px;font-weight:bold;
+  box-shadow:inset 1px 1px 0 #404040;
+}
+.dicon .pc{
+  width:32px;height:32px;position:relative;
+}
+.dicon .pc .mon{position:absolute;left:5px;top:3px;width:22px;height:16px;background:#c0c0c0;border:2px solid #808080;}
+.dicon .pc .base{position:absolute;left:8px;top:20px;width:16px;height:5px;background:#c0c0c0;border:1px solid #808080;}
+
+/* ---------- Window ---------- */
+.window{
+  position:absolute;background:var(--w95-gray);
+  border-top:2px solid var(--w95-white);border-left:2px solid var(--w95-white);
+  border-right:2px solid var(--w95-dark);border-bottom:2px solid var(--w95-dark);
+  box-shadow:inset 1px 1px 0 var(--w95-light),inset -1px -1px 0 var(--w95-shadow),4px 4px 0 rgba(0,0,0,.35);
+  min-width:240px;display:flex;flex-direction:column;
+}
+.win-titlebar{
+  background:var(--w95-blue);color:#fff;
+  display:flex;align-items:center;gap:6px;padding:3px 4px;
+  font-size:12px;font-weight:bold;height:22px;cursor:grab;
+  user-select:none;
+}
+.window.inactive .win-titlebar{background:#808080;}
+.win-titlebar .win-title{flex:1;white-space:nowrap;overflow:hidden;}
+.win-titlebar .wbtn{
+  width:18px;height:16px;background:var(--w95-gray);color:#000;
+  border-top:1px solid var(--w95-white);border-left:1px solid var(--w95-white);
+  border-right:1px solid var(--w95-dark);border-bottom:1px solid var(--w95-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-family:'Marlett',sans-serif;cursor:pointer;line-height:1;
+}
+.win-titlebar .wbtn:active{
+  border-top:1px solid var(--w95-dark);border-left:1px solid var(--w95-dark);
+  border-right:1px solid var(--w95-white);border-bottom:1px solid var(--w95-white);
+  background:#b0b0b0;
+}
+.win-body{
+  flex:1;background:#000;overflow:hidden;position:relative;
+  margin:2px;
+}
+
+/* terminal content */
+#terminal-output{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding:4px 6px;color:#cfcfcf;font-family:'Courier New','Consolas',monospace;
+  font-size:13px;line-height:1.35;white-space:pre-wrap;word-break:break-word;
+}
+#terminal-output .line{min-height:1em;}
+#terminal-output .err{color:#ff5555;}
+#terminal-output .ok{color:#55ff55;}
+#terminal-output .hl{color:#55ffff;}
+
+/* terminal input line */
+.terminal-line{display:flex;align-items:flex-start;gap:4px;}
+.terminal-line .prompt{white-space:pre;color:#cfcfcf;}
+.terminal-line .echoed{white-space:pre;color:#cfcfcf;}
+.terminal-input{
+  background:transparent;color:#cfcfcf;
+  border:1px solid #cfcfcf;outline:1px dotted #000;
+  font-family:inherit;font-size:inherit;line-height:1.35;min-width:40px;flex:1;
+  padding:0;caret-color:#cfcfcf;
+}
+.terminal-input:focus-visible{outline:none;}
+
+/* cursor block */
+.cursor-block{
+  display:inline-block;width:8px;height:14px;background:#cfcfcf;
+  vertical-align:bottom;animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+
+/* status bar */
+.win-status{
+  height:20px;background:var(--w95-gray);border-top:1px solid var(--w95-light);
+  display:flex;align-items:center;padding:0 6px;font-size:11px;color:#000;gap:8px;
+}
+.win-status .cell{
+  border-top:1px solid #808080;border-left:1px solid #808080;
+  border-right:1px solid #fff;border-bottom:1px solid #fff;
+  padding:1px 8px;background:var(--w95-gray);flex:1;white-space:nowrap;overflow:hidden;
+}
+
+/* ---------- Taskbar ---------- */
+#taskbar{
+  position:absolute;left:0;right:0;bottom:0;height:32px;background:var(--w95-gray);
+  border-top:2px solid var(--w95-white);display:flex;align-items:center;gap:6px;
+  padding:3px 4px;z-index:5;
+}
+.start-btn{
+  display:flex;align-items:center;gap:5px;padding:3px 8px;
+  background:var(--w95-gray);border-top:2px solid var(--w95-white);border-left:2px solid var(--w95-white);
+  border-right:2px solid var(--w95-dark);border-bottom:2px solid var(--w95-dark);
+  font-weight:bold;font-size:12px;height:26px;cursor:pointer;user-select:none;
+}
+.start-btn:active{border-top:2px solid var(--w95-dark);border-left:2px solid var(--w95-dark);border-right:2px solid var(--w95-white);border-bottom:2px solid var(--w95-white);}
+.start-btn .flag{width:14px;height:14px;background:conic-gradient(from 135deg,#ff0000 0 25%,#ffff00 0 50%,#0000ff 0 75%,#00ff00 0 100%);}
+.taskbar-sep{width:2px;height:24px;border-left:1px solid #808080;border-right:1px solid #fff;margin:0 2px;}
+.taskbar-item{
+  display:flex;align-items:center;gap:6px;padding:3px 10px;height:26px;
+  background:var(--w95-gray);border-top:2px solid var(--w95-white);border-left:2px solid var(--w95-white);
+  border-right:2px solid var(--w95-dark);border-bottom:2px solid var(--w95-dark);
+  font-size:11px;max-width:40%;overflow:hidden;white-space:nowrap;cursor:default;flex:1;
+}
+.taskbar-item.active{
+  background:#dfdfdf;
+  border-top:2px solid var(--w95-dark);border-left:2px solid var(--w95-dark);
+  border-right:2px solid var(--w95-white);border-bottom:2px solid var(--w95-white);
+  background-image:repeating-linear-gradient(45deg,#c0c0c0 0 2px,#d8d8d8 2px 4px);
+}
+.clock{
+  margin-left:auto;display:flex;align-items:center;height:26px;padding:0 8px;
+  border-top:1px solid #808080;border-left:1px solid #808080;
+  border-right:1px solid #fff;border-bottom:1px solid #fff;
+  font-size:11px;background:var(--w95-gray);min-width:60px;text-align:center;
+}
+
+/* ---------- Shutdown overlay ---------- */
+#shutdown-screen{
+  position:fixed;inset:0;background:#000;z-index:900;display:none;
+  flex-direction:column;align-items:center;justify-content:center;color:#ff9933;
+  font-family:'Courier New',monospace;font-size:clamp(16px,4vw,32px);text-align:center;line-height:1.6;
+}
+#shutdown-screen .sub{font-size:clamp(11px,2.2vw,16px);color:#ccc;margin-top:24px;}
+#shutdown-screen .restart-btn{
+  margin-top:32px;background:var(--w95-gray);color:#000;padding:6px 18px;
+  border-top:2px solid var(--w95-white);border-left:2px solid var(--w95-white);
+  border-right:2px solid var(--w95-dark);border-bottom:2px solid var(--w95-dark);
+  font-family:var(--w95-font);font-size:13px;cursor:pointer;
+}
+
+/* mobile tweaks */
+@media (max-width:640px){
+  .window{left:4px !important;top:4px !important;right:4px !important;bottom:44px !important;width:auto !important;height:auto !important;}
+  #boot .boot-logo{width:48px;height:48px;margin-bottom:14px;}
+  #boot .boot-logo::after{width:28px;height:28px;}
+  #boot .boot-lines{font-size:11px;}
+  #boot .boot-bar{width:70vw;}
+  .window{
+    left:4px !important;top:4px !important;right:4px !important;bottom:44px !important;
+    width:auto !important;height:auto !important;
+  }
+  #icons{gap:10px;}
+  .dicon{width:64px;}
+  .dicon span{font-size:10px;}
+  .dicon .mono,.dicon .pc{width:28px;height:28px;}
+  .dicon .mono{font-size:11px;}
+  .clock{min-width:48px;font-size:10px;}
+  .taskbar-item{font-size:10px;padding:2px 6px;}
+}
+
+/* scrollbar w95 */
+#terminal-output::-webkit-scrollbar{width:14px;background:#c0c0c0;}
+#terminal-output::-webkit-scrollbar-thumb{background:var(--w95-gray);border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;}
+</style>
+</head>
+<body>
+
+<!-- Boot -->
+<div id="boot" aria-label="开机画面">
+  <div class="boot-logo" aria-hidden="true"></div>
+  <div class="boot-lines" id="boot-lines"></div>
+  <div class="boot-bar"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
+  <div class="boot-version">Microsoft(R) Windows 95</div>
+</div>
+
+<!-- Desktop -->
+<div id="desktop" style="visibility:hidden;">
+  <div id="icons">
+    <div class="dicon" id="dicon-terminal" tabindex="0" role="button" aria-label="打开终端">
+      <div class="dico"><div class="mono">C:\&gt;_</div></div>
+      <span>Terminal</span>
+    </div>
+    <div class="dicon" tabindex="0" aria-label="计算机">
+      <div class="dico">
+        <div class="pc"><div class="mon"></div><div class="base"></div></div>
+      </div>
+      <span>My Computer</span>
+    </div>
+  </div>
+
+  <!-- Terminal Window -->
+  <div class="window" id="win-terminal" style="display:none;left:12%;top:8%;width:620px;height:420px;" role="dialog" aria-label="MS-DOS Terminal">
+    <div class="win-titlebar" id="win-tt">
+      <span class="win-title">MS-DOS Prompt — C:\&gt;</span>
+      <button class="wbtn" data-act="min" aria-label="最小化">_</button>
+      <button class="wbtn" data-act="max" aria-label="最大化">□</button>
+      <button class="wbtn" data-act="close" aria-label="关闭">×</button>
+    </div>
+    <div class="win-body">
+      <div id="terminal-output" tabindex="0" aria-label="终端输出">
+        <div id="term-lines"></div>
+        <div class="terminal-line" id="term-prompt-line">
+          <span class="prompt">C:\&gt;</span>
+          <span class="echoed" id="term-echo"></span><input class="terminal-input" id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="命令输入">
+        </div>
+      </div>
+    </div>
+    <div class="win-status">
+      <div class="cell" id="status-ready">就绪</div>
+      <div class="cell" id="status-time">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <button class="start-btn" id="start-btn" aria-label="开始菜单"><span class="flag" aria-hidden="true"></span>开始</button>
+    <div class="taskbar-sep" aria-hidden="true"></div>
+    <div class="taskbar-item" id="task-terminal" style="display:none;" tabindex="0">MS-DOS 提示符</div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+</div>
+
+<!-- Shutdown -->
+<div id="shutdown-screen">
+  <div id="shutdown-msg">It's now safe to turn off<br>your computer.</div>
+  <div class="sub" id="shutdown-sub">Windows 95</div>
+  <button class="restart-btn" id="restart-btn">重新开机</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- utilities ---------- */
+  function $(id){return document.getElementById(id);}
+  function el(tag,cls,txt){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(txt!=null)e.textContent=txt;
+    return e;
+  }
+  function nowClock(){
+    var d=new Date();
+    function p(n){return (n<10?'0':'')+n;}
+    return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  function nowShort(){
+    var d=new Date();
+    function p(n){return (n<10?'0':'')+n;}
+    return p(d.getHours())+':'+p(d.getMinutes());
+  }
+
+  /* ---------- clock ---------- */
+  function tick(){
+    $('clock').textContent=nowShort();
+    $('status-time').textContent=nowClock();
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---------- boot sequence ---------- */
+  var bootLines=[
+    'SeaBIOS (version 1.13)','',
+    'Booting from Hard Disk...','',
+    'Microsoft Windows 95','',
+    'Copyright (C) Microsoft Corp., 1995','',
+    'Loading NTFSDrvr ... OK','',
+    'Starting Windows 95...','',
+    '  Detecting Hardware...',
+    '  Loading System Files...',
+    '  Loading Shell...'
+  ];
+  var bootIdx=0;
+  function bootStep(){
+    if(bootIdx<bootLines.length){
+      $('boot-lines').textContent=bootLines.slice(0,bootIdx+1).join('\n');
+      $('boot-bar-fill').style.width=Math.round((bootIdx+1)/bootLines.length*100)+'%';
+      bootIdx++;
+      setTimeout(bootStep,bootLines[bootIdx-1]===''?120:380);
+    }else{
+      setTimeout(function(){
+        $('boot').style.transition='opacity .5s';
+        $('boot').style.opacity='0';
+        setTimeout(function(){
+          $('boot').style.display='none';
+          $('desktop').style.visibility='visible';
+        },520);
+      },420);
+    }
+  }
+  setTimeout(bootStep,500);
+
+  /* ---------- terminal state ---------- */
+  var termLines=$('term-lines');
+  var input=$('term-input');
+  var echoed=$('term-echo');
+  var output=$('terminal-output');
+  var history=[];
+  var histIdx=-1;
+
+  function outText(t,cls){
+    var div=el('div','line'+(cls?' '+cls:''),t);
+    div.style.minHeight='1em';
+    termLines.appendChild(div);
+    output.scrollTop=output.scrollHeight;
+    return div;
+  }
+  function resetPrompt(){
+    echoed.textContent='';
+    input.value='';
+    output.scrollTop=output.scrollHeight;
+  }
+
+  function commitLine(cmd){
+    outText('C:\\> '+cmd);
+    var res=runCmd(cmd);
+    res.forEach(function(r){ outText(r.text,r.cls||''); });
+    resetPrompt();
+  }
+
+  /* ---------- commands ---------- */
+  var helpText=[
+    '可用命令：','',
+    '  HELP      显示本帮助信息',
+    '  ECHO      显示回显状态或输出文本 (echo off / echo hello)',
+    '  DATE      显示日期 (date 1/1/1995 设置)',
+    '  TIME      显示时间 (time 12:00:00 设置)',
+    '  DIR       显示目录列表',
+    '  CD [dir]  显示或切换目录',
+    '  CLS       清屏',
+    '  VER       显示版本号',
+    '  VERBATIM  逐字符回显一段文字 (verbat 你好)',
+    '  TYPE file 显示文件内容 (type README)',
+    '  REM msg   注释 / 显示消息',
+    '  COLOR     提示不支持',
+    '  SHUTDOWN  关机（模拟）',
+    '  REBOOT    重启（模拟）',
+    '  EXIT      关闭窗口'
+  ];
+
+  var files={
+    'README':
+      'WINDOWS 95 TERMINAL\n-------------------\n'+
+      '这是一个纯 HTML/CSS/JS 模拟的 Windows 95 命令行。\n'+
+      '输入 HELP 查看全部可用指令。',
+    'SYSTEM.INF':
+      '[boot]\nshell=command.com\nload=himem.sys',
+    'AUTOEXEC.BAT':
+      '@ECHO OFF\nSET PATH=C:\\WINDOWS\\COMMAND;C:\\WINDOWS\\SYSTEM\nSET TEMP=C:\\TEMP\nCLS'
+  };
+
+  function runCmd(raw){
+    raw=raw.replace(/\s+/g,' ').trim();
+    var parts=raw.split(' ');
+    var cmd=parts.shift().toUpperCase();
+    var rest=parts.join(' ');
+
+    switch(cmd){
+      case '':return [];
+      case 'HELP':
+      case 'H':
+      case 'H?':
+        return helpText.map(function(t){return {text:t};});
+      case 'ECHO':
+        if(rest===''||rest.toUpperCase()==='ON')return [{text:'回显已开启。使用 ECHO OFF 关闭。'},{text:'ECHO: 当前状态 ON',cls:'hl'}];
+        if(rest.toUpperCase()==='OFF')return [{text:'回显已关闭。使用 ECHO ON 恢复。',cls:'hl'}];
+        return [{text:rest}];
+      case 'DATE':
+        if(rest===''){
+          var d=new Date();
+          var wd=['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+          return [{text:'当前日期是 '+wd+' '+(d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear()+
+                   '。要更改吗 (Y/N)? [Y]'},{text:'N',cls:'ok'}];
+        }
+        return [{text:'日期已设置为 '+rest+'。',cls:'hl'},{text:'（模拟）实际日期未改变。'}];
+      case 'TIME':
+        if(rest===''){
+          return [{text:'当前时间是 '+nowClock()+'.要更改吗 (Y/N)? [Y]'},{text:'N',cls:'ok'}];
+        }
+        return [{text:'时间已设置为 '+rest+'。',cls:'hl'},{text:'（模拟）实际时间未改变。'}];
+      case 'DIR':
+        return [
+          {text:'卷序列号为 0000-0000',cls:'hl'},
+          {text:'C:\\ 目录',cls:'hl'},
+          {text:''},
+          {text:'<DIR>          .'},
+          {text:'<DIR>          ..'},
+          {text:'07-01-95   9:41a   <DIR>          COMMAND'},
+          {text:'07-01-95   9:41a   <DIR>          WINDOWS'},
+          {text:'07-01-95   9:41a   <DIR>          DOS'},
+          {text:'07-01-95   9:41a 1,024            AUTOEXEC.BAT'},
+          {text:'07-01-95   9:41a    96            CONFIG.SYS'},
+          {text:'07-01-95   9:41a   256            README'},
+          {text:'  3 个文件      1,376 个字节',cls:'ok'},
+          {text:'  3 个目录  91,240,192,000 可用字节',cls:'ok'}
+        ];
+      case 'CD':
+      case 'CHDIR':
+        if(rest==='')return [{text:'C:\\',cls:'hl'}];
+        return [{text:'目录已切换为 C:\\'+rest.toUpperCase()+'',cls:'hl'},{text:'（模拟，实际目录不变。）'}];
+      case 'CLS':
+        termLines.innerHTML='';
+        output.scrollTop=output.scrollHeight;
+        return [];
+      case 'VER':
+        return [
+          {text:''},
+          {text:'Windows 95',cls:'ok'},
+          {text:'MS-DOS 版本 7.10',cls:'ok'}
+        ];
+      case 'VERBAT':
+      case 'VERBATIM':
+        if(rest===''){
+          var buf='';
+          return [{text:'逐字符回显模式（直接输入文本后回车）：',cls:'hl'},{text:'> '+buf}];
+        }
+        var chars=Array.from(rest);
+        var lines=['逐字符回显：',''];
+        chars.forEach(function(ch,i){
+          lines.push('  第'+(i+1)+' 字符: ['+ch+']  码点 U+'+ch.codePointAt(0).toString(16).toUpperCase());
+        });
+        return lines.map(function(t){return {text:t};});
+      case 'TYPE':
+        if(rest===''||!files[rest.toUpperCase()]){
+          return [{text:'无法打开文件 '+ (rest||'') +'。',cls:'err'}];
+        }
+        return files[rest.toUpperCase()].split('\n').map(function(t){return {text:t};});
+      case 'REM':
+        return [{text:':: '+(rest||'(空注释)'),cls:'hl'}];
+      case 'COLOR':
+        return [{text:'COLOR 在当前模拟环境中不受支持。',cls:'err'}];
+      case 'SHUTDOWN':
+        setTimeout(function(){
+          $('shutdown-screen').style.display='flex';
+          $('shutdown-msg').innerHTML="It's now safe to turn off<br>your computer.";
+          $('shutdown-sub').textContent='Windows 95';
+        },600);
+        return [{text:'正在关机...',cls:'hl'}];
+      case 'REBOOT':
+        setTimeout(function(){
+          location.reload();
+        },600);
+        return [{text:'正在重启...',cls:'hl'}];
+      case 'EXIT':
+      case 'CLOSE':
+        closeTerminal();
+        return [{text:'终端已关闭。',cls:'ok'}];
+      case 'PROMPT':
+        return [{text:'提示符已设置为默认 C:\\>。',cls:'hl'}];
+      default:
+        return [{text:"'"+cmd+"' 不是内部或外部命令，也不是可运行的程序。",cls:'err'},{text:'输入 HELP 查看可用命令。'}];
+    }
+  }
+
+  /* ---------- input handling ---------- */
+  function onEnter(e){
+    if(e.key==='Enter'){
+      var v=input.value;
+      history.push(v);histIdx=history.length;
+      commitLine(v);
+      e.preventDefault();
+    }else if(e.key==='ArrowUp'){
+      if(histIdx>0){histIdx--;input.value=history[histIdx];}
+      e.preventDefault();
+    }else if(e.key==='ArrowDown'){
+      if(histIdx<history.length-1){histIdx++;input.value=history[histIdx];}
+      else{histIdx=history.length;input.value='';}
+      e.preventDefault();
+    }
+  }
+  input.addEventListener('keydown',onEnter);
+
+  // focus when window visible
+  function focusInput(){
+    // wait a frame so window layout is ready
+    requestAnimationFrame(function(){
+      input.focus({preventScroll:true});
+      output.scrollTop=output.scrollHeight;
+    });
+  }
+
+  /* ---------- window open/close/min ---------- */
+  var win=$('win-terminal');
+  var taskItem=$('task-terminal');
+  function openTerminal(){
+    win.style.display='flex';
+    win.classList.remove('inactive');
+    taskItem.style.display='flex';
+    taskItem.classList.add('active');
+    focusInput();
+  }
+  function closeTerminal(){
+    win.style.display='none';
+    taskItem.style.display='none';
+    taskItem.classList.remove('active');
+    history=[];histIdx=-1;
+    $('term-lines').innerHTML='';
+    echoed.textContent='';
+    input.value='';
+  }
+  function minTerminal(){
+    win.style.display='none';
+    taskItem.classList.remove('active');
+  }
+  win.addEventListener('mousedown',function(){win.classList.remove('inactive');});
+  var tbtns=win.querySelectorAll('.wbtn');
+  tbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var act=b.getAttribute('data-act');
+      if(act==='close')closeTerminal();
+      else if(act==='min')minTerminal();
+      else if(act==='max'){
+        win.dataset.max='0';
+        var r=win.getBoundingClientRect();
+        if(win.dataset.max==='1'){
+          win.style.left=r.left+'px';win.style.top=r.top+'px';
+          win.style.width=r.width+'px';win.style.height=r.height+'px';
+          win.dataset.max='0';
+        }else{
+          win.dataset.prev=win.style.left+','+win.style.top+','+win.style.width+','+win.style.height;
+          win.style.left='8px';win.style.top='8px';
+          win.style.width='calc(100% - 16px)';
+          win.style.height='calc(100% - 44px)';
+          win.dataset.max='1';
+        }
+      }
+    });
+  });
+
+  // start button & icon
+  $('start-btn').addEventListener('click',function(){ openTerminal(); });
+  $('dicon-terminal').addEventListener('click',function(){ openTerminal(); });
+  $('dicon-terminal').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){openTerminal();e.preventDefault();}});
+  $('dicon-terminal').addEventListener('focus',function(){this.classList.add('selected');});
+  $('dicon-terminal').addEventListener('blur',function(){this.classList.remove('selected');});
+
+  // taskbar item
+  taskItem.addEventListener('click',function(){
+    if(win.style.display==='none')openTerminal();
+    else{win.classList.remove('inactive');focusInput();}
+  });
+  taskItem.addEventListener('keydown',function(e){if(e.key==='Enter'){openTerminal();}});
+
+  // restart from shutdown screen
+  $('restart-btn').addEventListener('click',function(){location.reload();});
+
+  /* ---------- initial terminal content ---------- */
+  var welcome=[
+    {text:''},
+    {text:'Microsoft(R) Windows 95',cls:'ok'},
+    {text:'Copyright (C) Microsoft Corp., 1995'},
+    {text:''},
+    {text:'MS-DOS 7.10'},
+    {text:''},
+    {text:'系统就绪。输入 HELP 查看可用命令。',cls:'hl'},
+    {text:''}
+  ];
+  welcome.forEach(function(o){outText(o.text,o.cls);});
+
+  /* ---------- mobile: tap to focus + dismiss keyboard when outside ---------- */
+  output.addEventListener('click',function(){
+    if(window.innerWidth<=640) focusInput();
+  });
+
+  /* keep input usable on iOS Safari by not blocking default scroll */
+  output.addEventListener('touchmove',function(e){
+    if(output.scrollHeight>output.clientHeight){
+      // let native scroll happen; no preventDefault
+    }
+  },{passive:true});
+
+  /* prevent desktop double-tap zoom on terminal */
+  document.addEventListener('dblclick',function(e){
+    if(e.target===output||output.contains(e.target)){e.preventDefault();}
+  });
+
+})();
+</script>
+</body>
+</html>
