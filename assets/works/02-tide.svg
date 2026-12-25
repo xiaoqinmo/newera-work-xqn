@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="退潮后的滩涂上，一条弯曲的潮线伸向落日">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d8bf"/>
+      <stop offset="0.6" stop-color="#f1e3cb"/>
+      <stop offset="1" stop-color="#f7ecd6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3cfae"/>
+      <stop offset="0.55" stop-color="#c9b08c"/>
+      <stop offset="1" stop-color="#b89c79"/>
+    </linearGradient>
+    <linearGradient id="flat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2a983"/>
+      <stop offset="0.6" stop-color="#ab9070"/>
+      <stop offset="1" stop-color="#8e7659"/>
+    </linearGradient>
+    <linearGradient id="sunPath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf1d6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fdf1d6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fdf0d2" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#f8dfb4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f6d9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.55" stop-color="#2a2118" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a2118" stop-opacity="0.34"/>
+    </radialGradient>
+    <filter id="softPath" x="-30%" y="-20%" width="160%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#sky)"/>
+
+  <circle cx="654" cy="470" r="200" fill="url(#sunGlow)"/>
+  <circle cx="654" cy="470" r="62" fill="#fbe6c0" opacity="0.95"/>
+
+  <g fill="#b49a78" opacity="0.55">
+    <path d="M0 520 L60 496 L132 508 L186 488 L248 520 Z"/>
+    <path d="M812 520 L864 500 L920 510 L962 494 L1000 512 L1000 520 Z"/>
+  </g>
+
+  <rect x="0" y="520" width="1000" height="330" fill="url(#sea)"/>
+  <path d="M582 520 L726 520 L826 852 L474 852 Z" fill="url(#sunPath)" filter="url(#softPath)"/>
+  <ellipse cx="654" cy="560" rx="150" ry="46" fill="#fbe8c6" opacity="0.4" filter="url(#softPath)"/>
+
+  <g stroke="#f4e5c8" fill="none" stroke-linecap="round">
+    <path d="M0 548 C160 542 300 554 460 548 C620 542 800 554 1000 546" stroke-width="2.4" opacity="0.5"/>
+    <path d="M0 590 C180 582 320 596 500 588 C660 580 820 594 1000 584" stroke-width="2" opacity="0.4"/>
+    <path d="M0 640 C200 630 340 648 520 638 C700 628 840 644 1000 634" stroke-width="2.6" opacity="0.45"/>
+    <path d="M0 706 C200 696 360 714 540 702 C700 692 860 708 1000 698" stroke-width="3" opacity="0.5"/>
+  </g>
+
+  <path d="M0 828 C120 800 260 838 420 818 C600 796 760 834 1000 806 L1000 1250 L0 1250 Z" fill="url(#flat)"/>
+
+  <g fill="none" stroke="#f6e9cf" stroke-linecap="round">
+    <path d="M0 836 C140 810 260 846 420 826 C600 804 760 840 1000 814" stroke-width="7" opacity="0.85"/>
+    <path d="M0 856 C150 834 280 864 440 848 C610 830 780 858 1000 838" stroke-width="3" opacity="0.55"/>
+    <path d="M-20 916 C160 890 320 928 500 906 C660 886 820 918 1020 896" stroke-width="4" opacity="0.4"/>
+    <path d="M-20 1010 C180 984 340 1020 540 996 C720 974 860 1004 1020 984" stroke-width="3" opacity="0.3"/>
+    <path d="M-20 1130 C180 1104 360 1140 560 1114 C740 1092 880 1122 1020 1102" stroke-width="3" opacity="0.22"/>
+  </g>
+
+  <g stroke="#5f5142" fill="none" stroke-linecap="round">
+    <path d="M132 872 L128 748" stroke-width="5"/>
+    <path d="M186 884 L188 782" stroke-width="4"/>
+    <path d="M236 894 L232 812" stroke-width="3.6"/>
+    <path d="M880 866 L886 770" stroke-width="4"/>
+  </g>
+  <g fill="#5f5142" opacity="0.55">
+    <ellipse cx="128" cy="884" rx="16" ry="4"/>
+    <ellipse cx="188" cy="896" rx="13" ry="3"/>
+    <ellipse cx="232" cy="904" rx="11" ry="3"/>
+    <ellipse cx="886" cy="878" rx="12" ry="3"/>
+  </g>
+
+  <g fill="#4d4335" opacity="0.85">
+    <path d="M712 700 q22 -8 44 0 l-6 12 q-16 6 -32 0 Z"/>
+    <rect x="730" y="672" width="2.4" height="30"/>
+    <path d="M732 674 q14 4 22 14 l-22 0 Z" opacity="0.8"/>
+  </g>
+  <ellipse cx="734" cy="716" rx="26" ry="5" fill="#4d4335" opacity="0.28"/>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

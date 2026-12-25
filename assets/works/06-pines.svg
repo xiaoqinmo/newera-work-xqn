@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="云海之上，几枝松针从岩石边横伸出来">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcd8d0"/>
+      <stop offset="0.55" stop-color="#cfcbc3"/>
+      <stop offset="1" stop-color="#c2beb5"/>
+    </linearGradient>
+    <linearGradient id="peakFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a49d93"/>
+      <stop offset="1" stop-color="#c5bfb6"/>
+    </linearGradient>
+    <linearGradient id="peakMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b857b"/>
+      <stop offset="1" stop-color="#b3ada4"/>
+    </linearGradient>
+    <linearGradient id="cloudSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity="0.2"/>
+      <stop offset="0.35" stop-color="#f2f0ea" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#dcd8cf" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#57504a"/>
+      <stop offset="1" stop-color="#322d28"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.55" stop-color="#1d1a16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1d1a16" stop-opacity="0.34"/>
+    </radialGradient>
+    <filter id="mistBlur" x="-30%" y="-120%" width="160%" height="340%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="mistSoft" x="-30%" y="-120%" width="160%" height="340%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#sky)"/>
+
+  <path d="M0 620 C90 540 130 470 190 470 C250 470 280 520 330 528 C380 536 410 440 470 420 C520 404 540 470 590 490 C640 510 670 392 730 380 C790 368 820 450 880 470 C930 486 960 470 1000 452 L1000 900 L0 900 Z" fill="url(#peakFar)" opacity="0.7"/>
+  <path d="M0 720 C70 660 120 590 190 596 C250 602 280 660 340 664 C400 668 430 540 500 528 C560 518 590 600 640 616 C690 632 720 520 790 512 C850 505 880 580 940 596 C970 604 990 600 1000 594 L1000 900 L0 900 Z" fill="url(#peakMid)" opacity="0.78"/>
+
+  <ellipse cx="300" cy="620" rx="380" ry="34" fill="#f6f4ef" opacity="0.75" filter="url(#mistBlur)"/>
+  <ellipse cx="740" cy="600" rx="340" ry="30" fill="#f6f4ef" opacity="0.7" filter="url(#mistBlur)"/>
+
+  <rect x="0" y="628" width="1000" height="300" fill="url(#cloudSea)"/>
+  <g fill="#f8f6f1" opacity="0.9" filter="url(#mistSoft)">
+    <ellipse cx="200" cy="690" rx="240" ry="26"/>
+    <ellipse cx="560" cy="670" rx="280" ry="22"/>
+    <ellipse cx="860" cy="710" rx="220" ry="26"/>
+    <ellipse cx="380" cy="760" rx="300" ry="24"/>
+    <ellipse cx="740" cy="790" rx="260" ry="22"/>
+    <ellipse cx="160" cy="830" rx="240" ry="26"/>
+    <ellipse cx="540" cy="856" rx="280" ry="24"/>
+    <ellipse cx="900" cy="870" rx="220" ry="26"/>
+  </g>
+
+  <path d="M0 560 L88 500 L150 528 L196 486 L240 560 Z" fill="#8f897f" opacity="0.55"/>
+
+  <path d="M0 1004 C130 962 250 984 350 946 C428 916 476 928 524 958 C602 1006 704 984 804 1014 C884 1038 944 1024 1000 1034 L1000 1250 L0 1250 Z" fill="url(#rock)"/>
+  <path d="M0 1004 C130 962 250 984 350 946 C428 916 476 928 524 958 C602 1006 704 984 804 1014 C884 1038 944 1024 1000 1034" fill="none" stroke="#8b8175" stroke-width="3" opacity="0.5"/>
+
+  <g stroke="#2c2823" fill="none" stroke-linecap="round">
+    <path d="M1000 856 C884 846 762 820 642 800 C562 786 502 784 452 796" stroke-width="13"/>
+    <path d="M642 800 C602 772 562 752 512 748" stroke-width="6"/>
+    <path d="M702 812 C662 842 620 862 570 868" stroke-width="5"/>
+    <path d="M452 796 C420 784 396 770 378 750" stroke-width="5"/>
+    <path d="M806 832 C790 796 780 764 776 730" stroke-width="4.4"/>
+    <path d="M560 762 C540 744 524 726 516 704" stroke-width="3.4"/>
+  </g>
+
+  <g stroke="#2c2823" stroke-width="2.6" fill="none" stroke-linecap="round">
+    <g transform="translate(452 796)">
+      <path d="M0 0 L-36 -20 M0 0 L-40 -4 M0 0 L-32 14 M0 0 L-16 -32 M0 0 L2 -36 M0 0 L20 -28 M0 0 L-22 26"/>
+    </g>
+    <g transform="translate(512 748)">
+      <path d="M0 0 L-34 -18 M0 0 L-38 -2 M0 0 L-28 14 M0 0 L-12 -30 M0 0 L6 -32 M0 0 L22 -24"/>
+    </g>
+    <g transform="translate(570 868)">
+      <path d="M0 0 L-32 -16 M0 0 L-36 0 M0 0 L-26 16 M0 0 L-8 -28 M0 0 L12 -28 M0 0 L24 -18"/>
+    </g>
+    <g transform="translate(378 750)">
+      <path d="M0 0 L-30 -18 M0 0 L-34 -2 M0 0 L-24 14 M0 0 L-8 -28 M0 0 L10 -28"/>
+    </g>
+    <g transform="translate(642 800)">
+      <path d="M0 0 L-30 -20 M0 0 L-34 -4 M0 0 L-24 12 M0 0 L-4 -30 M0 0 L16 -28 M0 0 L28 -16"/>
+    </g>
+    <g transform="translate(776 730)">
+      <path d="M0 0 L-28 -18 M0 0 L-30 -2 M0 0 L-20 14 M0 0 L-2 -28 M0 0 L16 -24"/>
+    </g>
+    <g transform="translate(516 704)">
+      <path d="M0 0 L-26 -16 M0 0 L-28 0 M0 0 L-18 14 M0 0 L0 -26 M0 0 L16 -22"/>
+    </g>
+  </g>
+
+  <g fill="#2c2823" opacity="0.92">
+    <rect x="874" y="900" width="9" height="128"/>
+    <path d="M879 906 C848 902 826 892 808 876 C836 882 862 890 879 898 Z"/>
+    <path d="M879 934 C914 930 938 920 956 904 C928 910 902 918 879 926 Z"/>
+    <path d="M879 964 C846 960 822 950 804 934 C834 940 860 948 879 956 Z"/>
+    <path d="M879 994 C910 990 932 982 948 968 C922 974 900 980 879 986 Z"/>
+  </g>
+
+  <ellipse cx="480" cy="1000" rx="360" ry="26" fill="#f4f2ec" opacity="0.35" filter="url(#mistSoft)"/>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

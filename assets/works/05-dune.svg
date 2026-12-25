@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="落日下的沙丘脊线，亮面与暗面各占一半">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d9c2"/>
+      <stop offset="0.55" stop-color="#f1e2c9"/>
+      <stop offset="1" stop-color="#f8edd8"/>
+    </linearGradient>
+    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6d1ae"/>
+      <stop offset="1" stop-color="#d8bd95"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#d9bc92"/>
+      <stop offset="1" stop-color="#c19f72"/>
+    </linearGradient>
+    <linearGradient id="dune3" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#cbab7c"/>
+      <stop offset="0.5" stop-color="#b8946a"/>
+      <stop offset="1" stop-color="#9d7b54"/>
+    </linearGradient>
+    <linearGradient id="dune4" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#a5835c"/>
+      <stop offset="0.45" stop-color="#8a6a48"/>
+      <stop offset="1" stop-color="#6c5038"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fdf0d2" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#f7dfb2" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f6d9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.55" stop-color="#2a1e12" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a1e12" stop-opacity="0.32"/>
+    </radialGradient>
+    <filter id="cloudBlur" x="-30%" y="-120%" width="160%" height="340%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#sky)"/>
+
+  <g fill="#f6e7cf" opacity="0.6" filter="url(#cloudBlur)">
+    <ellipse cx="250" cy="250" rx="200" ry="12"/>
+    <ellipse cx="330" cy="290" rx="140" ry="8"/>
+    <ellipse cx="700" cy="190" rx="220" ry="10"/>
+    <ellipse cx="820" cy="250" rx="130" ry="7"/>
+    <ellipse cx="480" cy="120" rx="260" ry="9"/>
+  </g>
+
+  <circle cx="700" cy="352" r="190" fill="url(#sunGlow)"/>
+  <circle cx="700" cy="352" r="52" fill="#fbe7c0"/>
+
+  <path d="M0 620 C180 586 320 630 500 600 C680 570 830 610 1000 582 L1000 1250 L0 1250 Z" fill="url(#duneFar)" opacity="0.92"/>
+
+  <path d="M0 726 C160 676 300 746 470 712 C640 678 800 742 1000 706 L1000 1250 L0 1250 Z" fill="url(#dune2)"/>
+
+  <path d="M0 866 C180 806 330 886 520 836 C680 794 840 856 1000 812 L1000 1250 L0 1250 Z" fill="url(#dune3)"/>
+  <path d="M0 866 C180 806 330 886 520 836 C680 794 840 856 1000 812" fill="none" stroke="#f2dab0" stroke-width="3.4" opacity="0.55"/>
+
+  <g fill="none" stroke="#a8875c" stroke-linecap="round" opacity="0.2">
+    <path d="M0 950 C170 918 330 962 510 926 C670 894 830 930 1000 902" stroke-width="2.6"/>
+    <path d="M0 1000 C180 968 340 1010 520 976 C680 946 840 980 1000 954" stroke-width="2.2"/>
+    <path d="M0 1050 C170 1020 330 1060 510 1028 C670 998 830 1030 1000 1006" stroke-width="2"/>
+    <path d="M0 918 C170 890 330 930 510 898 C670 868 830 900 1000 874" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <path d="M0 1092 C200 1024 400 1100 620 1052 C760 1020 880 1052 1000 1032 L1000 1250 L0 1250 Z" fill="url(#dune4)"/>
+  <path d="M0 1092 C200 1024 400 1100 620 1052 C760 1020 880 1052 1000 1032" fill="none" stroke="#d8b688" stroke-width="3" opacity="0.4"/>
+
+  <g fill="none" stroke="#5f4630" stroke-linecap="round" opacity="0.35">
+    <path d="M0 1170 C220 1112 420 1180 640 1136 C780 1108 890 1134 1000 1116" stroke-width="2.4"/>
+    <path d="M60 1230 C260 1182 460 1238 660 1200 C800 1174 900 1194 1000 1180" stroke-width="2"/>
+  </g>
+
+  <g fill="#3f3122" opacity="0.8">
+    <path d="M120 1042 C132 1016 152 1016 160 1042 Z"/>
+    <path d="M96 1044 C110 1026 126 1030 130 1046 Z" opacity="0.7"/>
+    <path d="M900 1000 C910 978 926 978 934 1002 Z" opacity="0.75"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

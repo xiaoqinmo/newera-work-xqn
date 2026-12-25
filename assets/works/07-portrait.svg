@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="北窗光线下的一张侧脸剪影">
+  <defs>
+    <radialGradient id="bg" cx="0.44" cy="0.36" r="0.82">
+      <stop offset="0" stop-color="#e8dcc9"/>
+      <stop offset="0.45" stop-color="#cbbaa2"/>
+      <stop offset="1" stop-color="#8b7d6c"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3b342b"/>
+      <stop offset="0.6" stop-color="#2c2620"/>
+      <stop offset="1" stop-color="#1d1915"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#2b251f"/>
+      <stop offset="1" stop-color="#16130f"/>
+    </linearGradient>
+    <radialGradient id="lightPatch" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6e2" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.5" stop-color="#1d1a16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1d1a16" stop-opacity="0.42"/>
+    </radialGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+
+  <ellipse cx="330" cy="330" rx="330" ry="300" fill="url(#lightPatch)" filter="url(#softGlow)"/>
+  <path d="M0 0 L330 0 L120 1250 L0 1250 Z" fill="#fdf4e2" opacity="0.14"/>
+
+  <g fill="url(#body)">
+    <path d="M150 1250 C170 1054 250 932 380 872 C420 852 452 830 470 798 L602 798 C642 850 700 902 742 980 C782 1056 802 1140 808 1250 Z"/>
+    <rect x="452" y="596" width="130" height="240" rx="32"/>
+    <ellipse cx="500" cy="470" rx="116" ry="146"/>
+    <path d="M594 486 L640 566 L598 580 Z"/>
+    <ellipse cx="540" cy="648" rx="48" ry="46"/>
+  </g>
+
+  <g fill="url(#hair)">
+    <ellipse cx="482" cy="448" rx="118" ry="146"/>
+    <path d="M368 470 C360 560 384 630 430 676 C408 618 398 546 406 470 Z"/>
+  </g>
+
+  <path d="M380 872 C420 852 452 830 470 798" fill="none" stroke="#8a7c68" stroke-width="3.4" opacity="0.5" stroke-linecap="round"/>
+  <path d="M602 798 C642 850 700 902 742 980" fill="none" stroke="#8a7c68" stroke-width="3" opacity="0.28" stroke-linecap="round"/>
+
+  <path d="M598 440 C606 460 604 476 600 492" fill="none" stroke="#6f6250" stroke-width="2.4" opacity="0.4" stroke-linecap="round"/>
+
+  <g fill="#1f1a15" opacity="0.5">
+    <ellipse cx="520" cy="880" rx="200" ry="16"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

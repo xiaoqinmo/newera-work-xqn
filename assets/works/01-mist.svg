@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="晨雾漫过山脊，一棵孤树立在坡上">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eae5dc"/>
+      <stop offset="0.5" stop-color="#ddd6ca"/>
+      <stop offset="1" stop-color="#c9c1b3"/>
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcb4a6"/>
+      <stop offset="1" stop-color="#d7d0c4"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c9486"/>
+      <stop offset="1" stop-color="#c1b9ab"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e675b"/>
+      <stop offset="1" stop-color="#8d8578"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.55" stop-color="#1d1a16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1d1a16" stop-opacity="0.32"/>
+    </radialGradient>
+    <filter id="fogBlur" x="-25%" y="-80%" width="150%" height="260%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="fogSoft" x="-25%" y="-80%" width="150%" height="260%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#sky)"/>
+
+  <path d="M0 660 L120 596 C200 552 262 600 332 566 C420 522 470 452 540 492 C612 532 664 492 742 520 C832 552 902 520 1000 558 L1000 1250 L0 1250 Z" fill="url(#ridgeFar)" opacity="0.85"/>
+  <ellipse cx="520" cy="700" rx="620" ry="66" fill="#f3efe6" opacity="0.72" filter="url(#fogBlur)"/>
+
+  <path d="M0 792 C120 752 202 726 300 756 C420 792 522 716 622 726 C722 736 822 786 1000 746 L1000 1250 L0 1250 Z" fill="url(#ridgeMid)" opacity="0.92"/>
+  <ellipse cx="340" cy="842" rx="560" ry="50" fill="#efeae0" opacity="0.6" filter="url(#fogBlur)"/>
+
+  <path d="M0 928 C142 890 240 916 360 886 C482 856 600 904 720 874 C842 844 922 882 1000 862 L1000 1250 L0 1250 Z" fill="url(#ridgeNear)"/>
+  <ellipse cx="700" cy="972" rx="520" ry="44" fill="#eae4d8" opacity="0.38" filter="url(#fogBlur)"/>
+  <ellipse cx="240" cy="1010" rx="300" ry="34" fill="#e8e1d4" opacity="0.3" filter="url(#fogSoft)"/>
+
+  <path d="M0 1090 C180 1054 340 1078 520 1060 C700 1042 860 1074 1000 1052 L1000 1250 L0 1250 Z" fill="#4b443a"/>
+  <path d="M0 1090 C180 1054 340 1078 520 1060 C700 1042 860 1074 1000 1052" fill="none" stroke="#6f6659" stroke-width="3" opacity="0.5"/>
+
+  <g stroke="#332d26" fill="none" stroke-linecap="round">
+    <path d="M322 1250 C316 1120 324 1010 318 918" stroke-width="13"/>
+    <path d="M318 1002 C286 974 258 952 214 936" stroke-width="6.5"/>
+    <path d="M214 936 C196 928 182 916 172 902" stroke-width="3.2"/>
+    <path d="M214 936 C200 942 186 944 170 942" stroke-width="3"/>
+    <path d="M319 950 C352 918 382 900 424 886" stroke-width="6"/>
+    <path d="M424 886 C444 878 460 866 470 852" stroke-width="3"/>
+    <path d="M424 886 C440 892 454 894 470 892" stroke-width="2.8"/>
+    <path d="M318 1060 C292 1050 268 1040 242 1020" stroke-width="5"/>
+    <path d="M242 1020 C228 1010 220 998 214 984" stroke-width="2.6"/>
+    <path d="M318 920 C308 890 302 866 300 840" stroke-width="4.5"/>
+    <path d="M300 862 C286 848 274 838 258 830" stroke-width="2.4"/>
+    <path d="M318 1130 C300 1122 284 1116 266 1112" stroke-width="4"/>
+  </g>
+
+  <g fill="none" stroke="#5a5247" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M660 340 q12 -10 22 0 q10 -10 22 0"/>
+    <path d="M726 300 q9 -7 16 0 q9 -7 16 0"/>
+    <path d="M604 386 q8 -6 14 0 q8 -6 14 0"/>
+    <path d="M792 352 q7 -5 12 0 q7 -5 12 0"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

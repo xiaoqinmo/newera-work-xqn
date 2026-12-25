@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="骑楼下的一盏夜灯，暖光落在墙面上">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.9">
+      <stop offset="0" stop-color="#2c2621"/>
+      <stop offset="0.55" stop-color="#1a1715"/>
+      <stop offset="1" stop-color="#0e0c0b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f8d79c" stop-opacity="0.72"/>
+      <stop offset="0.28" stop-color="#e8b672" stop-opacity="0.34"/>
+      <stop offset="0.62" stop-color="#c48f4f" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a8763c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bulb" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8e2"/>
+      <stop offset="0.5" stop-color="#f9e0ab"/>
+      <stop offset="1" stop-color="#eebf78"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#3c342c"/>
+      <stop offset="1" stop-color="#1e1a16"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2219"/>
+      <stop offset="0.35" stop-color="#1b1613"/>
+      <stop offset="1" stop-color="#0d0b09"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0.4" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.66"/>
+    </radialGradient>
+    <filter id="glowBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+
+  <g stroke="#3b342c" stroke-width="2" opacity="0.35" fill="none">
+    <path d="M0 300 L1000 286"/>
+    <path d="M0 520 L1000 508"/>
+    <path d="M0 740 L1000 730"/>
+    <path d="M180 0 L176 1250"/>
+    <path d="M840 0 L846 1250"/>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="640" y="180" width="300" height="420" fill="none" stroke="#3a322a" stroke-width="14"/>
+    <path d="M790 180 L790 600" stroke="#3a322a" stroke-width="10"/>
+    <path d="M640 390 L940 390" stroke="#3a322a" stroke-width="10"/>
+    <rect x="660" y="200" width="110" height="170" fill="#c48f4f" opacity="0.12"/>
+    <rect x="810" y="410" width="110" height="170" fill="#c48f4f" opacity="0.1"/>
+  </g>
+
+  <circle cx="500" cy="520" r="420" fill="url(#halo)"/>
+  <ellipse cx="500" cy="520" rx="260" ry="220" fill="#f6d091" opacity="0.12" filter="url(#glowBlur)"/>
+
+  <g>
+    <path d="M500 0 L500 430" stroke="#3c342c" stroke-width="5"/>
+    <path d="M456 492 L500 428 L544 492 Z" fill="url(#shade)"/>
+    <path d="M456 492 L544 492" stroke="#6a5b48" stroke-width="4" opacity="0.7"/>
+    <circle cx="500" cy="512" r="24" fill="url(#bulb)"/>
+    <circle cx="500" cy="512" r="46" fill="#f8d79c" opacity="0.35" filter="url(#softBlur)"/>
+  </g>
+
+  <g fill="none" stroke="#4a4136" stroke-linecap="round" opacity="0.65">
+    <path d="M0 150 C260 214 640 226 1000 158" stroke-width="3"/>
+    <path d="M0 96 C300 168 700 176 1000 108" stroke-width="2.4" opacity="0.7"/>
+    <path d="M120 0 C150 90 140 200 108 280" stroke-width="2.4" opacity="0.5"/>
+  </g>
+
+  <ellipse cx="500" cy="900" rx="340" ry="70" fill="#e0a961" opacity="0.14" filter="url(#glowBlur)"/>
+
+  <rect x="0" y="880" width="1000" height="370" fill="url(#floor)"/>
+  <rect x="0" y="880" width="1000" height="4" fill="#7a6248" opacity="0.4"/>
+
+  <g fill="#0e0c0a">
+    <ellipse cx="736" cy="1010" rx="86" ry="42"/>
+    <circle cx="668" cy="978" r="34"/>
+    <path d="M648 962 L640 926 L668 950 Z"/>
+    <path d="M658 936 L674 928 L676 950 Z"/>
+    <path d="M818 1032 C878 1032 906 1000 902 962" fill="none" stroke="#0e0c0a" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="700" cy="1058" rx="120" ry="14" fill="#000000" opacity="0.5"/>
+
+  <g fill="#f2d5a2" opacity="0.5">
+    <circle cx="500" cy="690" r="2.4"/>
+    <circle cx="430" cy="800" r="2"/>
+    <circle cx="600" cy="760" r="1.8"/>
+    <circle cx="360" cy="660" r="2"/>
+    <circle cx="660" cy="640" r="1.8"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>

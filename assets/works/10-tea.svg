@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="暗处的一把茶壶与一只小杯，热气向上走">
+  <defs>
+    <radialGradient id="bg" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#3a322a"/>
+      <stop offset="0.5" stop-color="#241f1b"/>
+      <stop offset="1" stop-color="#12100e"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3f34"/>
+      <stop offset="0.35" stop-color="#342c25"/>
+      <stop offset="1" stop-color="#171310"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0.1" y1="0.2" x2="1" y2="0.9">
+      <stop offset="0" stop-color="#d2c1a4"/>
+      <stop offset="0.4" stop-color="#b3a184"/>
+      <stop offset="1" stop-color="#6f6250"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0.1" y1="0" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#d8c8ab"/>
+      <stop offset="0.55" stop-color="#b4a284"/>
+      <stop offset="1" stop-color="#7b6d59"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e6c4" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f7e6c4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0.42" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+    <filter id="steamBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+    <filter id="beamBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+
+  <path d="M0 0 L330 0 L120 1250 L0 1250 Z" fill="url(#beam)" filter="url(#beamBlur)"/>
+  <path d="M60 0 L300 0 L620 1250 L300 1250 Z" fill="#f6e4c2" opacity="0.06"/>
+
+  <rect x="0" y="900" width="1000" height="350" fill="url(#table)"/>
+  <rect x="0" y="900" width="1000" height="4" fill="#8a7a63" opacity="0.5"/>
+
+  <ellipse cx="380" cy="908" rx="250" ry="26" fill="#0d0b09" opacity="0.55"/>
+  <ellipse cx="700" cy="912" rx="120" ry="16" fill="#0d0b09" opacity="0.5"/>
+
+  <g>
+    <path d="M498 742 C546 736 566 706 576 674 L598 684 C584 726 552 762 500 774 Z" fill="#9c8c73"/>
+    <path d="M262 762 C262 688 312 648 382 648 C452 648 502 688 502 762 C502 834 452 872 382 872 C312 872 262 834 262 762 Z" fill="url(#pot)"/>
+    <path d="M330 656 C342 596 424 596 434 656" fill="none" stroke="#a2907a" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="382" cy="650" rx="58" ry="15" fill="#c4b193"/>
+    <ellipse cx="382" cy="644" rx="40" ry="9" fill="#a8967b"/>
+    <circle cx="382" cy="630" r="11" fill="#cdbb9c"/>
+    <path d="M300 720 C304 688 322 668 344 658" fill="none" stroke="#e6d6b6" stroke-width="10" stroke-linecap="round" opacity="0.4"/>
+    <path d="M286 806 C300 838 336 860 372 864" fill="none" stroke="#3b332a" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
+  </g>
+
+  <g>
+    <path d="M658 800 C658 852 678 884 710 884 C742 884 762 852 762 800 Z" fill="url(#cup)"/>
+    <ellipse cx="710" cy="800" rx="52" ry="14" fill="#cbbb9e"/>
+    <ellipse cx="710" cy="800" rx="40" ry="9" fill="#4d3f2c"/>
+    <path d="M678 812 C680 846 690 868 702 878" fill="none" stroke="#eadcbe" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <g fill="none" stroke="#f2e5cc" stroke-linecap="round" filter="url(#steamBlur)">
+    <path d="M566 660 C544 618 584 590 560 546 C542 512 570 486 558 452" stroke-width="7" opacity="0.24"/>
+    <path d="M594 648 C578 614 608 592 592 556" stroke-width="5" opacity="0.16"/>
+    <path d="M700 776 C682 742 714 720 696 684 C684 658 706 638 698 612" stroke-width="6" opacity="0.2"/>
+    <path d="M726 772 C714 746 736 728 726 700" stroke-width="4" opacity="0.14"/>
+  </g>
+
+  <g fill="#f8ecd4" opacity="0.35">
+    <circle cx="470" cy="520" r="2.4"/>
+    <circle cx="612" cy="470" r="2"/>
+    <circle cx="540" cy="380" r="1.8"/>
+    <circle cx="660" cy="600" r="2"/>
+    <circle cx="760" cy="640" r="1.8"/>
+    <circle cx="380" cy="560" r="2"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</svg>
