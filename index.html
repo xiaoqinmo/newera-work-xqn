@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林知远 · 作品集</title>
+<meta name="description" content="林知远的中文单页作品集：前端与界面设计，三个精选项目与联系方式。">
+<style>
+  :root {
+    /* 配色：单一主色 + 中性色 */
+    --color-bg: #0b0d10;
+    --color-bg-elev: #111419;
+    --color-surface: #151a21;
+    --color-surface-hover: #1b222b;
+    --color-border: #232b35;
+    --color-border-strong: #33404f;
+    --color-text: #e8edf4;
+    --color-text-soft: #a8b3c2;
+    --color-text-mute: #7b8798;
+    --color-accent: #6ea8fe;
+    --color-accent-soft: rgba(110, 168, 254, 0.12);
+    --color-accent-line: rgba(110, 168, 254, 0.55);
+
+    /* 间距 */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 72px;
+    --space-9: 104px;
+
+    /* 圆角 */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* 阴影 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+    --shadow-accent: 0 18px 40px rgba(110, 168, 254, 0.16);
+
+    /* 字体与排版 */
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.875rem;
+    --text-3xl: clamp(2.1rem, 5vw, 3.25rem);
+
+    --transition: 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    --container: 1120px;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3, p, ul { margin: 0; }
+
+  ul { list-style: none; padding: 0; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+  }
+
+  /* 顶部导航 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 13, 16, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-line);
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .nav a {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    transition: color var(--transition), background-color var(--transition);
+  }
+
+  .nav a:hover,
+  .nav a:focus-visible {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  /* 首屏介绍 */
+  .hero {
+    padding: var(--space-9) 0 var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-line);
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero h1 span { color: var(--color-accent); }
+
+  .hero-desc {
+    color: var(--color-text-soft);
+    font-size: var(--text-lg);
+    max-width: 34em;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition),
+      border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #08101c;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: #8ebcfb;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  .btn:active { transform: translateY(0); }
+
+  .hero-panel {
+    background: var(--color-bg-elev);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-panel h2 {
+    font-size: var(--text-sm);
+    color: var(--color-text-mute);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-4);
+  }
+
+  .stats {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .stats li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stats li:last-child { padding-bottom: 0; border-bottom: none; }
+
+  .stats .num {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats .label {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    text-align: right;
+  }
+
+  /* 通用区块 */
+  .section {
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-head h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head p {
+    color: var(--color-text-mute);
+    font-size: var(--text-sm);
+    max-width: 32em;
+  }
+
+  /* 作品卡片 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), border-color var(--transition),
+      background-color var(--transition), box-shadow var(--transition);
+    will-change: transform;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    background: radial-gradient(120% 90% at 50% 0%, var(--color-accent-soft), transparent 62%);
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-8px);
+    background: var(--color-surface-hover);
+    border-color: var(--color-accent-line);
+    box-shadow: var(--shadow-md), var(--shadow-accent);
+  }
+
+  .card:hover::after,
+  .card:focus-within::after { opacity: 1; }
+
+  .card-tag {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-line);
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-4);
+  }
+
+  .card h3 {
+    position: relative;
+    z-index: 1;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+    transition: color var(--transition);
+  }
+
+  .card:hover h3,
+  .card:focus-within h3 { color: var(--color-accent); }
+
+  .card p {
+    position: relative;
+    z-index: 1;
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-5);
+  }
+
+  .card-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .card-meta li {
+    padding: 2px var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-mute);
+    font-size: var(--text-xs);
+  }
+
+  .card-link {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    align-self: flex-start;
+  }
+
+  .card-link svg {
+    transition: transform var(--transition);
+  }
+
+  .card:hover .card-link svg,
+  .card:focus-within .card-link svg { transform: translateX(6px); }
+
+  .card-link:focus-visible { outline-offset: 4px; }
+
+  /* 联系区块 */
+  .contact {
+    padding: var(--space-8) 0 var(--space-9);
+    border-bottom: none;
+  }
+
+  .contact-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    background: var(--color-bg-elev);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-box h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-box p {
+    color: var(--color-text-soft);
+    font-size: var(--text-base);
+  }
+
+  .contact-list {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+  }
+
+  .contact-item:hover,
+  .contact-item:focus-visible {
+    border-color: var(--color-accent-line);
+    background: var(--color-surface-hover);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .contact-item .k {
+    display: block;
+    color: var(--color-text-mute);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+  }
+
+  .contact-item .v {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .site-footer {
+    padding: var(--space-5) 0 var(--space-7);
+    color: var(--color-text-mute);
+    font-size: var(--text-xs);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: space-between;
+  }
+
+  /* 媒体查询：平板 */
+  @media (max-width: 960px) {
+    .hero { padding: var(--space-8) 0 var(--space-7); }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-box { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6); }
+  }
+
+  /* 媒体查询：手机 */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 var(--space-4); }
+    .header-inner {
+      padding: var(--space-3) var(--space-4);
+      justify-content: flex-start;
+    }
+    .nav { width: 100%; gap: var(--space-1); }
+    .nav a { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
+    .hero { padding: var(--space-7) 0 var(--space-6); }
+    .hero-desc { font-size: var(--text-base); }
+    .hero-actions { gap: var(--space-2); }
+    .btn { padding: var(--space-3) var(--space-4); }
+    .hero-panel { padding: var(--space-5); }
+    .section { padding: var(--space-7) 0; }
+    .section-head { margin-bottom: var(--space-5); }
+    .section-head h2 { font-size: var(--text-xl); }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .card { padding: var(--space-5); }
+    .card:hover,
+    .card:focus-within { transform: translateY(-4px); }
+    .contact { padding: var(--space-7) 0 var(--space-8); }
+    .contact-box { padding: var(--space-5); }
+    .contact-box h2 { font-size: var(--text-xl); }
+    .contact-item { gap: var(--space-3); padding: var(--space-3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+    .card:hover, .card:focus-within, .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="林知远 作品集 首页">
+      <span class="brand-mark" aria-hidden="true">林</span>
+      <span>林知远 · 作品集</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#about">关于</a>
+      <a href="#works">作品</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="about" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">前端开发 / 界面设计</p>
+          <h1 id="hero-title">把复杂的产品，<br>做成<span>清楚好用</span>的界面。</h1>
+          <p class="hero-desc">
+            你好，我是林知远，一名在杭州工作的前端开发者。过去六年我在工具型产品里做界面与交互，
+            擅长把杂乱的需求梳理成有秩序的页面：结构清楚、加载够快、细节经得起推敲。
+            我关心的不只是好不好看，更是用户能不能一次就把事情办完。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#works">查看作品</a>
+            <a class="btn btn-ghost" href="#contact">联系我</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="个人数据概览">
+          <h2>简要数据</h2>
+          <ul class="stats">
+            <li>
+              <span class="num">6 年</span>
+              <span class="label">前端开发与界面设计经验</span>
+            </li>
+            <li>
+              <span class="num">18 个</span>
+              <span class="label">已上线并持续迭代的项目</span>
+            </li>
+            <li>
+              <span class="num">92 分</span>
+              <span class="label">重点项目 Lighthouse 性能评分</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="works-title">精选作品</h2>
+        <p>三个有代表性的项目，涵盖数据看板、内容工具与设计系统。鼠标移到卡片上可以看到交互反馈。</p>
+      </div>
+
+      <ul class="cards">
+        <li>
+          <article class="card">
+            <span class="card-tag">数据产品</span>
+            <h3>云杉运营看板</h3>
+            <p>为一家电商团队重做的运营数据看板，把分散在五个表格里的指标收敛到一屏，支持自定义时间区间与多维度下钻。</p>
+            <ul class="card-meta">
+              <li>信息架构</li>
+              <li>数据可视化</li>
+              <li>性能优化</li>
+            </ul>
+            <a class="card-link" href="#contact">
+              了解项目
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article class="card">
+            <span class="card-tag">内容工具</span>
+            <h3>纸鸢写作台</h3>
+            <p>一款面向长文写作者的网页编辑器，提供大纲拖拽、沉浸模式与自动草稿保存，重点解决了长时间写作的流畅感。</p>
+            <ul class="card-meta">
+              <li>交互设计</li>
+              <li>富文本编辑</li>
+              <li>离线存储</li>
+            </ul>
+            <a class="card-link" href="#contact">
+              了解项目
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article class="card">
+            <span class="card-tag">设计系统</span>
+            <h3>青石组件库</h3>
+            <p>从零搭建的团队级组件库，统一了颜色、间距与圆角变量，配套文档站与无障碍规范，新项目接入时间从一周缩短到两天。</p>
+            <ul class="card-meta">
+              <li>设计规范</li>
+              <li>组件封装</li>
+              <li>无障碍</li>
+            </ul>
+            <a class="card-link" href="#contact">
+              了解项目
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2 id="contact-title">聊聊你的项目</h2>
+          <p>
+            无论是从零做一款新产品，还是把现有界面重新梳理一遍，都可以直接找我。
+            通常我会在两个工作日内回复，并给出一个初步的思路与时间预估。
+          </p>
+        </div>
+
+        <ul class="contact-list">
+          <li>
+            <a class="contact-item" href="mailto:linzhiyuan@example.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.5 6l6.5 4.5L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>
+                <span class="k">邮箱</span>
+                <span class="v">linzhiyuan@example.com</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-item" href="tel:+8613800001234">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M5.5 3.5h3l1.2 3.2-1.9 1.4a9 9 0 004.1 4.1l1.4-1.9 3.2 1.2v3a1.5 1.5 0 01-1.6 1.5C9.2 16.3 3.7 10.8 4 5.1A1.5 1.5 0 015.5 3.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <span class="k">电话</span>
+                <span class="v">138 0000 1234</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-item" href="#top">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2.8a7.2 7.2 0 00-2.3 14c.4.1.6-.2.6-.5v-1.7c-2 .4-2.5-.9-2.5-.9-.3-.8-.8-1-1-.1l-.4.4c-.8.1-1.2-.5-1.2-.5-.3-.7.2-1 .2-1 .6.4 1.2.1 1.2.1.6 1 1.5.7 1.9.5.1-.4.2-.7.4-.9-1.6-.2-2.6-.8-2.6-2.5 0-.6.2-1.1.5-1.4-.1-.2-.2-.8.1-1.6 0 0 .7-.2 2.2.8a5 5 0 012.6 0c1.5-1 2.2-.8 2.2-.8.3.8.2 1.4.1 1.6.3.3.5.8.5 1.4 0 1.7-1 2.3-2.6 2.5.3.2.5.7.5 1.4v1.8c0 .3.2.6.6.5A7.2 7.2 0 0010 2.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <span class="k">代码仓库</span>
+                <span class="v">github.com/linzhiyuan</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <span>林知远 · 前端开发与界面设计</span>
+  <span>单页作品集 · 使用 HTML 与 CSS 手写</span>
+</footer>
+
+</body>
+</html>
