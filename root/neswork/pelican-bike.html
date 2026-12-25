@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>骑自行车的鹈鹕</title>
+<style>
+  html,body{
+    margin:0;height:100%;
+    background:linear-gradient(165deg,#e9f4ff 0%,#f7fbff 45%,#fff8ea 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .stage{width:min(94vw,1040px);padding:10px;}
+  svg{width:100%;height:auto;display:block;
+      filter:drop-shadow(0 20px 30px rgba(70,100,130,.15));}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只骑自行车的鹈鹕">
+
+  <defs>
+    <linearGradient id="bodyG" x1="0.15" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f6fafc"/>
+      <stop offset="1" stop-color="#dde9f1"/>
+    </linearGradient>
+    <linearGradient id="wingG" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d3e1ec"/>
+    </linearGradient>
+    <linearGradient id="beakG" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0" stop-color="#ffc95f"/>
+      <stop offset="1" stop-color="#ef9a1b"/>
+    </linearGradient>
+    <linearGradient id="pouchG" x1="0.1" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#fbb851"/>
+      <stop offset="1" stop-color="#e0761c"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46596b"/>
+      <stop offset="1" stop-color="#1f2d3a"/>
+    </linearGradient>
+    <radialGradient id="shadowG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7d99b3" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#7d99b3" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#7d99b3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="435" cy="580" rx="300" ry="26" fill="url(#shadowG)"/>
+
+  <!-- 远端（另一侧）的腿与踏板 -->
+  <g>
+    <path d="M 405,472 L 367,502" stroke="#33424f" stroke-width="8" stroke-linecap="round"/>
+    <rect x="345" y="496" width="44" height="11" rx="5" fill="#2b3945" transform="rotate(12 367 502)"/>
+    <path d="M 352,496 Q 372,492 392,502 Q 386,512 366,512 Q 352,510 348,504 Z" fill="#cf7a22"/>
+    <path d="M 376,296 L 404,398 L 367,498" fill="none" stroke="#cf7a22"
+          stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 后轮 -->
+  <g>
+    <circle cx="245" cy="472" r="100" fill="none" stroke="#26343f" stroke-width="13"/>
+    <circle cx="245" cy="472" r="100" fill="none" stroke="#4d6274" stroke-width="3"/>
+    <circle cx="245" cy="472" r="88" fill="none" stroke="#b3c4d1" stroke-width="5"/>
+    <g stroke="#9fb2c1" stroke-width="2.4" opacity="0.95">
+      <g transform="translate(245,472)">
+        <line x1="0" y1="-86" x2="0" y2="86"/>
+        <line x1="-86" y1="0" x2="86" y2="0"/>
+        <line x1="-61" y1="-61" x2="61" y2="61"/>
+        <line x1="-61" y1="61" x2="61" y2="-61"/>
+        <line x1="-33" y1="-79" x2="33" y2="79"/>
+        <line x1="-33" y1="79" x2="33" y2="-79"/>
+        <line x1="-79" y1="-33" x2="79" y2="33"/>
+        <line x1="-79" y1="33" x2="79" y2="-33"/>
+      </g>
+    </g>
+    <circle cx="245" cy="472" r="13" fill="#8ba0b1"/>
+    <circle cx="245" cy="472" r="6" fill="#26343f"/>
+  </g>
+
+  <!-- 前轮 -->
+  <g>
+    <circle cx="625" cy="472" r="100" fill="none" stroke="#26343f" stroke-width="13"/>
+    <circle cx="625" cy="472" r="100" fill="none" stroke="#4d6274" stroke-width="3"/>
+    <circle cx="625" cy="472" r="88" fill="none" stroke="#b3c4d1" stroke-width="5"/>
+    <g stroke="#9fb2c1" stroke-width="2.4" opacity="0.95">
+      <g transform="translate(625,472)">
+        <line x1="0" y1="-86" x2="0" y2="86"/>
+        <line x1="-86" y1="0" x2="86" y2="0"/>
+        <line x1="-61" y1="-61" x2="61" y2="61"/>
+        <line x1="-61" y1="61" x2="61" y2="-61"/>
+        <line x1="-33" y1="-79" x2="33" y2="79"/>
+        <line x1="-33" y1="79" x2="33" y2="-79"/>
+        <line x1="-79" y1="-33" x2="79" y2="33"/>
+        <line x1="-79" y1="33" x2="79" y2="-33"/>
+      </g>
+    </g>
+    <circle cx="625" cy="472" r="9" fill="#26343f"/>
+  </g>
+
+  <!-- 车架 -->
+  <g fill="none" stroke="url(#frameG)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 405,472 L 350,322" stroke-width="13"/>
+    <path d="M 350,322 L 556,306" stroke-width="13"/>
+    <path d="M 573,356 L 405,472" stroke-width="14"/>
+    <path d="M 405,472 L 245,472" stroke-width="11"/>
+    <path d="M 350,322 L 245,472" stroke-width="10"/>
+    <path d="M 573,356 Q 601,412 625,472" stroke-width="11"/>
+    <path d="M 556,306 L 573,356" stroke-width="18"/>
+  </g>
+  <!-- 立管与车把 -->
+  <path d="M 556,306 L 551,278" fill="none" stroke="#26343f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 551,278 Q 547,250 518,256 L 506,266" fill="none" stroke="#26343f"
+        stroke-width="10" stroke-linecap="round"/>
+  <path d="M 517,258 L 502,271" fill="none" stroke="#4e342e" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- 链条 / 牙盘 / 近端曲柄踏板 -->
+  <g stroke="#8ba0b1" stroke-width="3.4" fill="none" stroke-dasharray="7 5">
+    <path d="M 405,441 L 245,461"/>
+    <path d="M 405,503 L 245,483"/>
+  </g>
+  <circle cx="405" cy="472" r="31" fill="#dbe6ee" fill-opacity="0.55" stroke="#607d8b" stroke-width="5"/>
+  <circle cx="405" cy="472" r="13" fill="#607d8b"/>
+  <path d="M 405,472 L 443,440" stroke="#546e7a" stroke-width="9" stroke-linecap="round"/>
+  <rect x="421" y="434" width="44" height="11" rx="5" fill="#2b3945" transform="rotate(-8 443 440)"/>
+
+  <!-- 车座 -->
+  <path d="M 350,322 L 348,308" stroke="#33424f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 296,314 Q 336,296 394,304 Q 396,315 384,317 Q 336,320 306,326 Z" fill="#4e342e"/>
