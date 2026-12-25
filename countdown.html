@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倒计时 · 距离 2027 年 1 月 1 日</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 5' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --blue-900: #0a1a3c;
+    --blue-800: #0f2350;
+    --blue-700: #14306b;
+    --blue-600: #1b4a9c;
+    --blue-500: #2563eb;
+    --blue-400: #4f8bf5;
+    --blue-300: #8fb8fb;
+    --ink: #0b1220;
+    --white: #ffffff;
+    --muted: rgba(226, 236, 255, 0.72);
+    --muted-strong: rgba(226, 236, 255, 0.9);
+    --card-bg: rgba(255, 255, 255, 0.07);
+    --card-border: rgba(255, 255, 255, 0.16);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-card: 0 18px 40px -18px rgba(3, 12, 35, 0.75);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --font-num: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--white);
+    background: var(--blue-900);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(79, 139, 245, 0.38), transparent 52%),
+      radial-gradient(circle at 88% 92%, rgba(37, 99, 235, 0.32), transparent 55%),
+      linear-gradient(160deg, var(--blue-800) 0%, var(--blue-900) 52%, #06122b 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 20px;
+    overflow-x: hidden;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 860px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(143, 184, 251, 0.12);
+    border: 1px solid rgba(143, 184, 251, 0.28);
+    color: var(--blue-300);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue-400);
+    box-shadow: 0 0 0 0 rgba(79, 139, 245, 0.7);
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(79, 139, 245, 0.65); }
+    70%  { box-shadow: 0 0 0 9px rgba(79, 139, 245, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(79, 139, 245, 0); }
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 5.4vw, 42px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  h1 .accent {
+    color: var(--blue-300);
+  }
+
+  .target-date {
+    margin: 0 0 6px;
+    font-size: clamp(15px, 2.4vw, 17px);
+    color: var(--muted-strong);
+    font-weight: 500;
+  }
+
+  .target-date .num {
+    font-family: var(--font-num);
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    margin: 0 auto 34px;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .unit {
+    position: relative;
+    padding: 22px 10px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .unit::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-400), transparent);
+    opacity: 0.75;
+  }
+
+  .unit:hover,
+  .unit:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(143, 184, 251, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .unit .value {
+    display: block;
+    font-family: var(--font-num);
+    font-size: clamp(32px, 7.4vw, 62px);
+    line-height: 1.06;
+    font-weight: 700;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    text-shadow: 0 6px 26px rgba(37, 99, 235, 0.45);
+  }
+
+  .unit .label {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--blue-300);
+  }
+
+  .unit .value.tick {
+    animation: tick 0.34s ease;
+  }
+
+  @keyframes tick {
+    0%   { transform: translateY(-3px); opacity: 0.55; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .footer-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pill {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: var(--muted-strong);
+    letter-spacing: 0.02em;
+  }
+
+  .pill .mono {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    color: var(--white);
+  }
+
+  .finished {
+    margin: 0 auto 26px;
+    max-width: 520px;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(79, 139, 245, 0.16);
+    border: 1px solid rgba(143, 184, 251, 0.4);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    display: none;
+  }
+
+  .finished.show { display: block; }
+
+  /* 平板：四宫格保持，适当收紧 */
+  @media (max-width: 720px) {
+    .grid { gap: 12px; }
+    .unit { padding: 18px 8px 15px; border-radius: var(--radius-md); }
+    .unit .label { font-size: 12px; letter-spacing: 0.14em; }
+  }
+
+  /* 手机：2x2 四宫格，避免横向滚动 */
+  @media (max-width: 480px) {
+    body { padding: 26px 16px 30px; }
+    .shell { max-width: 100%; }
+    .eyebrow { margin-bottom: 18px; font-size: 12px; padding: 6px 13px; }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .unit { padding: 20px 10px 16px; }
+    .unit .value { font-size: clamp(34px, 13vw, 46px); }
+    .unit .label { margin-top: 8px; }
+    .subtitle { margin-bottom: 26px; font-size: 13.5px; }
+    .pill { font-size: 12px; padding: 9px 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow .dot,
+    .unit .value.tick { animation: none; }
+    .unit { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2027 新年倒计时</p>
+
+    <h1>距离 <span class="accent">2027 年 1 月 1 日</span><br>还有</h1>
+
+    <p class="target-date">目标时间：<span class="num">2027-01-01 00:00:00</span></p>
+    <p class="subtitle">时间每秒自动刷新，页面会实时显示距离新年零点的剩余时间。</p>
+
+    <p class="finished" id="finished" role="status">2027 年 1 月 1 日已经到来，新年快乐。</p>
+
+    <section class="grid" aria-label="距离 2027 年 1 月 1 日的剩余时间" id="grid">
+      <div class="unit">
+        <output class="value" id="days">0</output>
+        <span class="label">天</span>
+      </div>
+      <div class="unit">
+        <output class="value" id="hours">00</output>
+        <span class="label">时</span>
+      </div>
+      <div class="unit">
+        <output class="value" id="minutes">00</output>
+        <span class="label">分</span>
+      </div>
+      <div class="unit">
+        <output class="value" id="seconds">00</output>
+        <span class="label">秒</span>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span class="pill">当前时间 <span class="mono" id="now">--</span></span>
+      <span class="pill">每秒刷新 <span class="mono" id="ticks">0</span> 次</span>
+    </div>
+  </main>
+
+<script>
+  (function () {
+    "use strict";
+
+    var TARGET = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+
+    var els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      now: document.getElementById("now"),
+      ticks: document.getElementById("ticks"),
+      finished: document.getElementById("finished"),
+      grid: document.getElementById("grid")
+    };
+
+    if (!els.days || !els.hours || !els.minutes || !els.seconds) {
+      return;
+    }
+
+    var last = { days: null, hours: null, minutes: null, seconds: null };
+    var tickCount = 0;
+
+    function pad(n, size) {
+      var s = String(n);
+      while (s.length < size) { s = "0" + s; }
+      return s;
+    }
+
+    function setValue(el, key, text) {
+      if (last[key] === text) { return; }
+      last[key] = text;
+      el.textContent = text;
+      el.classList.remove("tick");
+      /* 强制重排以重启动画 */
+      void el.offsetWidth;
+      el.classList.add("tick");
+    }
+
+    function formatNow(date) {
+      return pad(date.getHours(), 2) + ":" + pad(date.getMinutes(), 2) + ":" + pad(date.getSeconds(), 2);
+    }
+
+    function render() {
+      var now = new Date();
+      var diff = TARGET - now.getTime();
+
+      if (els.now) {
+        els.now.textContent = formatNow(now);
+      }
+
+      if (diff <= 0) {
+        setValue(els.days, "days", "0");
+        setValue(els.hours, "hours", "00");
+        setValue(els.minutes, "minutes", "00");
+        setValue(els.seconds, "seconds", "00");
+        if (els.finished) { els.finished.classList.add("show"); }
+        if (els.grid) { els.grid.setAttribute("aria-label", "2027 年 1 月 1 日已到达"); }
+        return;
+      }
+
+      var totalSeconds = Math.floor(diff / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+
+      setValue(els.days, "days", String(days));
+      setValue(els.hours, "hours", pad(hours, 2));
+      setValue(els.minutes, "minutes", pad(minutes, 2));
+      setValue(els.seconds, "seconds", pad(seconds, 2));
+
+      tickCount += 1;
+      if (els.ticks) {
+        els.ticks.textContent = String(tickCount);
+      }
+    }
+
+    render();
+    window.setInterval(render, 1000);
+  })();
+</script>
+</body>
+</html>
