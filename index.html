@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>账号登录 / 注册</title>
+<style>
+  :root {
+    /* 主色与语义色 */
+    --c-primary: #2f5ae0;
+    --c-primary-hover: #2449c4;
+    --c-primary-dark: #21409e;
+    --c-primary-soft: #eaf0ff;
+    --c-primary-ring: rgba(47, 90, 224, 0.16);
+    --c-danger: #c8352f;
+    --c-danger-ring: rgba(200, 53, 47, 0.14);
+    --c-success: #0f7a52;
+    --c-success-soft: #e8f7ef;
+    --c-success-border: #bfe6d2;
+
+    /* 中性色 */
+    --c-bg: #f4f6fa;
+    --c-surface: #ffffff;
+    --c-text: #111827;
+    --c-text-soft: #4b5563;
+    --c-text-muted: #6b7280;
+    --c-placeholder: #9aa3b2;
+    --c-border: #e2e6ee;
+    --c-border-strong: #cfd6e2;
+
+    /* 圆角 */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 20px;
+    --r-pill: 999px;
+
+    /* 间距 */
+    --sp-1: 4px;
+    --sp-1h: 6px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-7: 28px;
+    --sp-8: 32px;
+
+    /* 字号 */
+    --fs-xs: 12px;
+    --fs-sm: 13px;
+    --fs-base: 14px;
+    --fs-md: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 22px;
+
+    /* 阴影与动效 */
+    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 16px 40px -18px rgba(16, 24, 40, 0.22);
+    --shadow-tab: 0 1px 2px rgba(16, 24, 40, 0.08), 0 6px 14px -8px rgba(16, 24, 40, 0.18);
+    --dur: 0.18s;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-6);
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--fs-md);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  .card {
+    margin: auto;
+    width: 100%;
+    max-width: 420px;
+    padding: var(--sp-8);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-head {
+    margin-bottom: var(--sp-6);
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    margin: var(--sp-1) 0 0;
+    font-size: var(--fs-base);
+    color: var(--c-text-muted);
+  }
+
+  /* 切换栏 */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-1);
+    padding: var(--sp-1);
+    margin-bottom: var(--sp-6);
+    background: var(--c-primary-soft);
+    border-radius: var(--r-pill);
+  }
+
+  .tab {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 0;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--c-primary-dark);
+    font: inherit;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+
+  .tab:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--c-surface);
+    color: var(--c-primary);
+    box-shadow: var(--shadow-tab);
+  }
+
+  .tab:active {
+    transform: translateY(1px);
+  }
+
+  /* 表单 */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1h);
+  }
+
+  .field-label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-text-soft);
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input {
+    width: 100%;
+    height: 46px;
+    padding: 0 var(--sp-4);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+    color: var(--c-text);
+    font: inherit;
+    font-size: var(--fs-md);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+
+  .input::placeholder {
+    color: var(--c-placeholder);
+  }
+
+  .input:hover {
+    border-color: var(--c-border-strong);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 3px var(--c-primary-ring);
+  }
+
+  .input.has-toggle {
+    padding-right: 46px;
+  }
+
+  .field.is-invalid .input {
+    border-color: var(--c-danger);
+  }
+
+  .field.is-invalid .input:focus {
+    box-shadow: 0 0 0 3px var(--c-danger-ring);
+  }
+
+  .pw-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--c-text-muted);
+    cursor: pointer;
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+
+  .pw-toggle:hover {
+    color: var(--c-primary);
+    background: var(--c-primary-soft);
+  }
+
+  .pw-toggle .icon-eye-off {
+    display: none;
+  }
+
+  .pw-toggle.is-visible .icon-eye {
+    display: none;
+  }
+
+  .pw-toggle.is-visible .icon-eye-off {
+    display: block;
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    color: var(--c-danger);
+  }
+
+  /* 提交按钮 */
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    width: 100%;
+    height: 48px;
+    margin-top: var(--sp-2);
+    padding: 0 var(--sp-4);
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--c-primary);
+    color: #ffffff;
+    font: inherit;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--dur) var(--ease), transform 0.12s var(--ease), box-shadow var(--dur) var(--ease);
+  }
+
+  .submit:hover:not(:disabled) {
+    background: var(--c-primary-hover);
+  }
+
+  .submit:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  .spinner {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .submit-label {
+    white-space: nowrap;
+  }
+
+  /* 状态条 */
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--c-success-border);
+    border-radius: var(--r-md);
+    background: var(--c-success-soft);
+    color: var(--c-success);
+    font-size: var(--fs-base);
+    line-height: 1.45;
+    animation: statusIn 0.22s var(--ease);
+  }
+
+  .status-icon {
+    flex: 0 0 auto;
+  }
+
+  .status span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .foot {
+    margin: var(--sp-5) 0 0;
+    font-size: var(--fs-xs);
+    line-height: 1.7;
+    text-align: center;
+    color: var(--c-text-muted);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes statusIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: var(--sp-4);
+    }
+
+    .card {
+      padding: var(--sp-6) var(--sp-5);
+    }
+
+    .title {
+      font-size: 20px;
+    }
+
+    .input,
+    .submit {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <header class="card-head">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
+      <h1 class="title" id="formTitle">欢迎回来</h1>
+      <p class="subtitle" id="formSubtitle">登录你的账号，继续使用服务</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="登录或注册">
+      <button class="tab" type="button" role="tab" id="tab-login" data-tab="login" aria-selected="true" aria-controls="panel-login">登录</button>
+      <button class="tab" type="button" role="tab" id="tab-register" data-tab="register" aria-selected="false" aria-controls="panel-register" tabindex="-1">注册</button>
+    </div>
+
+    <section class="panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+      <form class="form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="loginAccount">账号</label>
+          <div class="input-wrap">
+            <input class="input" id="loginAccount" name="loginAccount" type="text" placeholder="3-20 位字母、数字或下划线" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="loginAccountError">
+          </div>
+          <p class="field-error" id="loginAccountError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="loginPassword">密码</label>
+          <div class="input-wrap">
+            <input class="input has-toggle" id="loginPassword" name="loginPassword" type="password" placeholder="至少 6 位字符" autocomplete="current-password" aria-describedby="loginPasswordError">
+            <button class="pw-toggle" type="button" data-target="loginPassword" aria-label="显示密码" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l16 16"/>
+                <path d="M9.9 5.9A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-3.2 4.1"/>
+                <path d="M6.3 7.9A17 17 0 002.5 12S6 18.5 12 18.5c1.2 0 2.3-.2 3.3-.6"/>
+                <path d="M10 10a3 3 0 004.2 4.2"/>
+              </svg>
+            </button>
+          </div>
+          <p class="field-error" id="loginPasswordError" role="alert" hidden></p>
+        </div>
+
+        <button class="submit" type="submit">
+          <span class="spinner" aria-hidden="true" hidden></span>
+          <span class="submit-label">登录</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+      <form class="form" id="registerForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="registerAccount">账号</label>
+          <div class="input-wrap">
+            <input class="input" id="registerAccount" name="registerAccount" type="text" placeholder="3-20 位字母、数字或下划线" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="registerAccountError">
+          </div>
+          <p class="field-error" id="registerAccountError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="registerPassword">密码</label>
+          <div class="input-wrap">
+            <input class="input has-toggle" id="registerPassword" name="registerPassword" type="password" placeholder="至少 6 位字符" autocomplete="new-password" aria-describedby="registerPasswordError">
+            <button class="pw-toggle" type="button" data-target="registerPassword" aria-label="显示密码" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l16 16"/>
+                <path d="M9.9 5.9A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-3.2 4.1"/>
+                <path d="M6.3 7.9A17 17 0 002.5 12S6 18.5 12 18.5c1.2 0 2.3-.2 3.3-.6"/>
+                <path d="M10 10a3 3 0 004.2 4.2"/>
+              </svg>
+            </button>
+          </div>
+          <p class="field-error" id="registerPasswordError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="registerConfirm">确认密码</label>
+          <div class="input-wrap">
+            <input class="input has-toggle" id="registerConfirm" name="registerConfirm" type="password" placeholder="请再次输入密码" autocomplete="new-password" aria-describedby="registerConfirmError">
+            <button class="pw-toggle" type="button" data-target="registerConfirm" aria-label="显示密码" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l16 16"/>
+                <path d="M9.9 5.9A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-3.2 4.1"/>
+                <path d="M6.3 7.9A17 17 0 002.5 12S6 18.5 12 18.5c1.2 0 2.3-.2 3.3-.6"/>
+                <path d="M10 10a3 3 0 004.2 4.2"/>
+              </svg>
+            </button>
+          </div>
+          <p class="field-error" id="registerConfirmError" role="alert" hidden></p>
+        </div>
+
+        <button class="submit" type="submit">
+          <span class="spinner" aria-hidden="true" hidden></span>
+          <span class="submit-label">注册</span>
+        </button>
+      </form>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+
+    <p class="foot">继续操作即表示你已阅读并同意服务条款与隐私政策</p>
+  </main>
+
+<script>
+  (function () {
+    'use strict';
+
+    var ACCOUNT_PATTERN = /^[A-Za-z0-9_]+$/;
+    var SUBMIT_DELAY = 1500;
+    var STATUS_DURATION = 6000;
+    var STATUS_ICON = '<svg class="status-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg>';
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = {
+      login: document.getElementById('panel-login'),
+      register: document.getElementById('panel-register')
+    };
+    var headings = {
+      login: { title: '欢迎回来', subtitle: '登录你的账号，继续使用服务' },
+      register: { title: '创建账号', subtitle: '填写以下信息完成注册' }
+    };
+    var titleEl = document.getElementById('formTitle');
+    var subtitleEl = document.getElementById('formSubtitle');
+    var statusEl = document.getElementById('status');
+
+    var loginForm = document.getElementById('loginForm');
+    var registerForm = document.getElementById('registerForm');
+    var loginSubmit = loginForm.querySelector('.submit');
+    var registerSubmit = registerForm.querySelector('.submit');
+
+    var loginAccount = document.getElementById('loginAccount');
+    var loginPassword = document.getElementById('loginPassword');
+    var registerAccount = document.getElementById('registerAccount');
+    var registerPassword = document.getElementById('registerPassword');
+    var registerConfirm = document.getElementById('registerConfirm');
+
+    var statusTimer = null;
+    var pendingTimer = null;
+
+    /* ---------- 状态条 ---------- */
+
+    function hideStatus() {
+      if (statusTimer) {
+        window.clearTimeout(statusTimer);
+        statusTimer = null;
+      }
+      statusEl.hidden = true;
+      statusEl.innerHTML = '';
+    }
+
+    function showStatus(message) {
+      hideStatus();
+      statusEl.innerHTML = STATUS_ICON + '<span></span>';
+      statusEl.lastElementChild.textContent = message;
+      statusEl.hidden = false;
+      statusTimer = window.setTimeout(hideStatus, STATUS_DURATION);
+    }
+
+    /* ---------- 字段错误提示 ---------- */
+
+    function fieldOf(input) {
+      return input.closest('.field');
+    }
+
+    function isInvalid(input) {
+      return fieldOf(input).classList.contains('is-invalid');
+    }
+
+    function setError(input, message) {
+      var field = fieldOf(input);
+      var errorEl = field.querySelector('.field-error');
+      if (message) {
+        field.classList.add('is-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      } else {
+        field.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
+
+    /* ---------- 校验规则 ---------- */
+
+    function accountMessage(input) {
+      var value = input.value.trim();
+      if (!value) return '请输入账号';
+      if (value.length < 3) return '账号至少需要 3 位字符';
+      if (value.length > 20) return '账号最多 20 位字符';
+      if (!ACCOUNT_PATTERN.test(value)) return '账号只能包含字母、数字和下划线';
+      return '';
+    }
+
+    function passwordMessage(input) {
+      var value = input.value;
+      if (!value) return '请输入密码';
+      if (/\s/.test(value)) return '密码不能包含空格';
+      if (value.length < 6) return '密码至少需要 6 位字符';
+      if (value.length > 32) return '密码最多 32 位字符';
+      return '';
+    }
+
+    function confirmMessage(input) {
+      var value = input.value;
+      if (!value) return '请再次输入密码';
+      if (value !== registerPassword.value) return '两次输入的密码不一致';
+      return '';
+    }
+
+    function validateField(input, messageFn) {
+      var message = messageFn(input);
+      setError(input, message);
+      return !message;
+    }
+
+    function bindField(input, messageFn, onInputExtra) {
+      input.addEventListener('blur', function () {
+        if (!input.value) return;
+        setError(input, messageFn(input));
+      });
+      input.addEventListener('input', function () {
+        if (isInvalid(input)) {
+          setError(input, messageFn(input));
+        }
+        if (typeof onInputExtra === 'function') {
+          onInputExtra();
+        }
+      });
+    }
+
+    bindField(loginAccount, accountMessage);
+    bindField(loginPassword, passwordMessage);
+    bindField(registerAccount, accountMessage);
+    bindField(registerPassword, passwordMessage, function () {
+      if (isInvalid(registerConfirm)) {
+        setError(registerConfirm, confirmMessage(registerConfirm));
+      }
+    });
+    bindField(registerConfirm, confirmMessage);
+
+    /* ---------- 表单清理 ---------- */
+
+    function clearFormErrors(form) {
+      Array.prototype.forEach.call(form.querySelectorAll('.field'), function (field) {
+        field.classList.remove('is-invalid');
+        var input = field.querySelector('.input');
+        if (input) input.removeAttribute('aria-invalid');
+        var errorEl = field.querySelector('.field-error');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.hidden = true;
+        }
+      });
+    }
+
+    function resetPasswordToggles(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.pw-toggle'), function (btn) {
+        var input = document.getElementById(btn.dataset.target);
+        if (input) input.type = 'password';
+        btn.classList.remove('is-visible');
+        btn.setAttribute('aria-label', '显示密码');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+    }
+
+    function resetForm(form) {
+      form.reset();
+      clearFormErrors(form);
+      resetPasswordToggles(form);
+    }
+
+    /* ---------- 密码显示 / 隐藏 ---------- */
+
+    Array.prototype.forEach.call(document.querySelectorAll('.pw-toggle'), function (btn) {
+      btn.addEventListener('click', function () {
+        var input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.classList.toggle('is-visible', show);
+        btn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        input.focus();
+      });
+    });
+
+    /* ---------- 加载状态 ---------- */
+
+    function setSubmitting(button, kind, loading) {
+      var spinner = button.querySelector('.spinner');
+      var label = button.querySelector('.submit-label');
+      var idleText = kind === 'login' ? '登录' : '注册';
+      var busyText = kind === 'login' ? '登录中…' : '注册中…';
+
+      button.dataset.loading = loading ? 'true' : 'false';
+      button.disabled = loading;
+      if (loading) {
+        button.setAttribute('aria-busy', 'true');
+      } else {
+        button.removeAttribute('aria-busy');
+      }
+      spinner.hidden = !loading;
+      label.textContent = loading ? busyText : idleText;
+    }
+
+    function focusFirstInvalid(form) {
+      var target = form.querySelector('.field.is-invalid .input');
+      if (target) target.focus();
+    }
+
+    /* ---------- 提交 ---------- */
+
+    function bindSubmit(form, button, kind, fields, successText) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (button.dataset.loading === 'true') return;
+
+        hideStatus();
+
+        var allValid = true;
+        fields.forEach(function (item) {
+          if (!validateField(item.input, item.messageFn)) {
+            allValid = false;
+          }
+        });
+
+        if (!allValid) {
+          focusFirstInvalid(form);
+          return;
+        }
+
+        setSubmitting(button, kind, true);
+
+        pendingTimer = window.setTimeout(function () {
+          pendingTimer = null;
+          setSubmitting(button, kind, false);
+          resetForm(form);
+          showStatus(successText);
+        }, SUBMIT_DELAY);
+      });
+    }
+
+    bindSubmit(loginForm, loginSubmit, 'login', [
+      { input: loginAccount, messageFn: accountMessage },
+      { input: loginPassword, messageFn: passwordMessage }
+    ], '登录成功，欢迎回来');
+
+    bindSubmit(registerForm, registerSubmit, 'register', [
+      { input: registerAccount, messageFn: accountMessage },
+      { input: registerPassword, messageFn: passwordMessage },
+      { input: registerConfirm, messageFn: confirmMessage }
+    ], '注册成功，账号已创建');
+
+    /* ---------- 登录 / 注册切换 ---------- */
+
+    function cancelPending() {
+      if (pendingTimer) {
+        window.clearTimeout(pendingTimer);
+        pendingTimer = null;
+        setSubmitting(loginSubmit, 'login', false);
+        setSubmitting(registerSubmit, 'register', false);
+      }
+    }
+
+    function selectTab(name) {
+      cancelPending();
+      hideStatus();
+
+      tabs.forEach(function (tab) {
+        var active = tab.dataset.tab === name;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+
+      Object.keys(panels).forEach(function (key) {
+        panels[key].hidden = key !== name;
+      });
+
+      titleEl.textContent = headings[name].title;
+      subtitleEl.textContent = headings[name].subtitle;
+
+      resetForm(loginForm);
+      resetForm(registerForm);
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        selectTab(tab.dataset.tab);
+      });
+      tab.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        var nextIndex = event.key === 'ArrowRight'
+          ? (index + 1) % tabs.length
+          : (index - 1 + tabs.length) % tabs.length;
+        var nextTab = tabs[nextIndex];
+        selectTab(nextTab.dataset.tab);
+        nextTab.focus();
+      });
+    });
+  })();
+</script>
+</body>
+</html>
