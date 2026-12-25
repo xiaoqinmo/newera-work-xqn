@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小清墨云笔记 · 轻盈的跨端笔记与知识管理</title>
+<meta name="description" content="小清墨云笔记：Markdown 与富文本双模编辑、多端实时同步、全库搜索、离线可用与团队协作的轻量云笔记产品。">
+<meta name="theme-color" content="#2f56d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f56d6'/%3E%3Cpath d='M12 5c2.7 2.5 4.4 4.7 4.4 7a4.4 4.4 0 0 1-8.8 0c0-2.3 1.7-4.5 4.4-7Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   设计令牌：颜色 / 间距 / 圆角 / 阴影 / 字体统一在此维护
+   ============================================================ */
+:root{
+  /* 主色（单一主色 + 深浅变体） */
+  --primary:#2f56d6;
+  --primary-strong:#2340a8;
+  --primary-soft:#eef2ff;
+  --primary-line:#c9d6f4;
+  --primary-glow:rgba(47,86,214,.26);
+
+  /* 中性色 */
+  --ink:#0f172a;
+  --ink-2:#2b3648;
+  --muted:#5d6a80;
+  --muted-2:#8b96a9;
+  --white:#ffffff;
+  --surface:#f6f8fc;
+  --surface-2:#eaeff7;
+  --border:#e2e8f2;
+  --border-strong:#d3dbe9;
+
+  /* 间距刻度 */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:20px;
+  --sp-6:24px;
+  --sp-7:32px;
+  --sp-8:40px;
+  --sp-9:56px;
+  --sp-10:80px;
+
+  /* 圆角 */
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:18px;
+  --r-xl:26px;
+  --r-pill:999px;
+
+  /* 阴影 */
+  --sh-xs:0 1px 2px rgba(15,23,42,.06);
+  --sh-sm:0 2px 10px rgba(15,23,42,.07);
+  --sh-md:0 12px 32px rgba(15,23,42,.09);
+  --sh-lg:0 26px 64px rgba(15,23,42,.13);
+  --sh-primary:0 10px 24px var(--primary-glow);
+
+  /* 布局 */
+  --container:1180px;
+  --header-h:68px;
+  --gutter:24px;
+
+  /* 字体与动效 */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --dur:.26s;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================== 基础 ============================== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--r-sm)}
+
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 入场动效（仅在 JS 可用时隐藏初始状态） */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--reveal-delay,0s)}
+.js .reveal.is-visible{opacity:1;transform:none}
+
+/* ============================== 按钮 ============================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  padding:13px 24px;
+  font-size:15px;font-weight:600;line-height:1.2;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;white-space:nowrap;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),
+             border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),
+             transform var(--dur) var(--ease);
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:var(--sh-primary)}
+.btn-primary:hover{background:var(--primary-strong);transform:translateY(-1px);box-shadow:0 14px 30px var(--primary-glow)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 6px 14px var(--primary-glow)}
+.btn-ghost{background:var(--white);color:var(--ink);border-color:var(--border-strong);box-shadow:var(--sh-xs)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.btn-ghost:active{background:#e6ecff}
+.btn-sm{padding:10px 18px;font-size:14px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ============================== 顶部导航 ============================== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
+  border-bottom:1px solid transparent;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.site-header.is-scrolled{
+  background:rgba(255,255,255,.86);
+  border-bottom-color:var(--border);
+  box-shadow:var(--sh-xs);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);height:var(--header-h)}
+
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:650;letter-spacing:.005em;color:var(--ink)}
+.brand-mark{
+  width:34px;height:34px;flex:none;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--primary);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px var(--primary-glow);
+}
+.brand-mark svg{width:19px;height:19px}
+.brand-name{white-space:nowrap}
+.brand-name span{color:var(--primary)}
+
+.nav{display:flex;align-items:center;gap:var(--sp-2)}
+.nav-list{display:flex;align-items:center;gap:var(--sp-1)}
+.nav-list a{
+  display:block;padding:8px 14px;border-radius:var(--r-pill);
+  font-size:14.5px;font-weight:550;color:var(--ink-2);
+  transition:color var(--dur) var(--ease),background-color var(--dur) var(--ease);
+}
+.nav-list a:hover{color:var(--primary);background:var(--primary-soft)}
+.nav-list a.is-active{color:var(--primary);background:var(--primary-soft)}
+.nav-cta{margin-left:var(--sp-3)}
+
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;padding:0;
+  background:var(--white);color:var(--ink);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  box-shadow:var(--sh-xs);cursor:pointer;
+  transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease),background-color var(--dur) var(--ease);
+}
+.nav-toggle:hover{border-color:var(--primary);color:var(--primary)}
+.nav-toggle svg{width:20px;height:20px}
+.nav-toggle .icon-close{display:none}
+.nav-toggle[aria-expanded="true"] .icon-open{display:none}
+.nav-toggle[aria-expanded="true"] .icon-close{display:block}
+
+/* ============================== 首屏 ============================== */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px);scroll-margin-top:calc(var(--header-h) + 12px)}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-260px;
+  width:min(1180px,128%);height:640px;
+  transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(47,86,214,.15),rgba(47,86,214,0) 72%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;margin-bottom:var(--sp-5);
+  font-size:12.5px;font-weight:650;letter-spacing:.06em;
+  color:var(--primary);background:var(--primary-soft);
+  border:1px solid var(--primary-line);border-radius:var(--r-pill);
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary)}
+
+.hero h1{
+  font-size:clamp(2.05rem,4.6vw,3.35rem);
+  line-height:1.16;font-weight:700;letter-spacing:-.022em;
+  margin-bottom:var(--sp-5);
+}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero-sub{
+  max-width:47ch;margin-bottom:var(--sp-7);
+  font-size:clamp(1rem,1.25vw,1.1rem);color:var(--muted);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-7)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--border)}
+.hero-meta li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.hero-meta svg{width:16px;height:16px;flex:none;color:var(--primary)}
+
+/* 产品界面预览（纯 CSS + SVG 绘制） */
+.preview{position:relative}
+.preview-window{
+  border:1px solid var(--border);border-radius:var(--r-xl);
+  background:var(--white);box-shadow:var(--sh-lg);overflow:hidden;
+}
+.preview-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.preview-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
+.preview-bar-title{margin-left:var(--sp-2);font-size:12px;letter-spacing:.02em;color:var(--muted-2)}
+.preview-body{display:grid;grid-template-columns:106px minmax(0,1fr);min-height:312px}
+.preview-side{
+  display:flex;flex-direction:column;gap:5px;padding:var(--sp-4) 10px;
+  background:var(--surface);border-right:1px solid var(--border);
+}
+.side-item{
+  padding:7px 9px;border-radius:var(--r-sm);
+  font-size:11.5px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.side-item.is-active{background:var(--primary-soft);color:var(--primary);font-weight:650}
+.side-label{margin:var(--sp-3) 0 2px;padding:0 9px;font-size:10px;letter-spacing:.12em;color:var(--muted-2)}
+.preview-main{display:flex;flex-direction:column;gap:12px;padding:var(--sp-5) var(--sp-5) var(--sp-6);min-width:0}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.doc-title{font-size:13.5px;font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-tag{flex:none;padding:3px 9px;border-radius:var(--r-pill);font-size:10.5px;font-weight:650;color:var(--primary);background:var(--primary-soft)}
+.doc-line{height:9px;border-radius:5px;background:var(--surface-2)}
+.doc-line.w-96{width:96%}
+.doc-line.w-88{width:88%}
+.doc-line.w-72{width:72%}
+.doc-line.w-60{width:60%}
+.doc-line.w-40{width:40%}
+.doc-line.is-strong{height:12px;background:#dfe6f3}
+.doc-quote{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  background:var(--primary-soft);
+}
+.doc-quote svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--primary)}
+.doc-quote span{font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.preview-float{
+  position:absolute;right:-14px;bottom:26px;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 15px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;box-shadow:var(--sh-md);
+}
+.preview-float-icon{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.preview-float-icon svg{width:15px;height:15px}
+.preview-float strong{display:block;font-size:12.5px;font-weight:650;color:var(--ink);line-height:1.35}
+.preview-float span{display:block;font-size:11px;color:var(--muted-2)}
+
+/* ============================== 通用区块 ============================== */
+.section{padding:clamp(56px,7.5vw,100px) 0;scroll-margin-top:calc(var(--header-h) + 12px)}
+.section-head{max-width:660px;margin:0 auto clamp(32px,4.5vw,54px);text-align:center}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.24;font-weight:700;letter-spacing:-.018em;margin-bottom:var(--sp-4)}
+.section-head p{font-size:1.02rem;color:var(--muted)}
+.section-tint{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* ============================== 功能亮点 ============================== */
+.features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5)}
+.card{
+  position:relative;padding:var(--sp-6);
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+  transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px transparent;transition:box-shadow var(--dur) var(--ease);
+}
+.card:hover{transform:translateY(-4px);border-color:var(--primary-line);box-shadow:var(--sh-md)}
+.card:hover::after{box-shadow:inset 0 0 0 1px rgba(47,86,214,.12)}
+.card-icon{
+  width:46px;height:46px;margin-bottom:var(--sp-4);
+  display:grid;place-items:center;
+  border-radius:13px;background:var(--primary-soft);color:var(--primary);
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.card-icon svg{width:23px;height:23px}
+.card:hover .card-icon{background:var(--primary);color:#fff;transform:scale(1.04)}
+.card h3{font-size:1.05rem;font-weight:650;letter-spacing:-.005em;margin-bottom:var(--sp-2)}
+.card p{font-size:.94rem;line-height:1.68;color:var(--muted)}
+.features-grid .card:nth-child(2){--reveal-delay:.06s}
+.features-grid .card:nth-child(3){--reveal-delay:.12s}
+.features-grid .card:nth-child(4){--reveal-delay:.06s}
+.features-grid .card:nth-child(5){--reveal-delay:.12s}
+.features-grid .card:nth-child(6){--reveal-delay:.18s}
+
+/* ============================== 价格套餐 ============================== */
+.billing-wrap{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);margin-bottom:clamp(36px,4vw,52px)}
+.billing{display:inline-flex;align-items:center;gap:var(--sp-1);padding:4px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-pill);box-shadow:var(--sh-xs)}
+.billing-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 20px;border:0;border-radius:var(--r-pill);
+  background:transparent;color:var(--muted);
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.billing-btn:hover{color:var(--primary)}
+.billing-btn.is-active{background:var(--primary);color:#fff;box-shadow:0 6px 16px var(--primary-glow)}
+.billing-save{padding:2px 7px;border-radius:var(--r-pill);font-size:11px;font-weight:650;background:var(--primary-soft);color:var(--primary);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.billing-btn.is-active .billing-save{background:rgba(255,255,255,.24);color:#fff}
+.billing-hint{font-size:13px;color:var(--muted-2)}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5);align-items:stretch}
+.plan{
+  position:relative;display:flex;flex-direction:column;
+  padding:var(--sp-7) var(--sp-6);
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);
+  box-shadow:var(--sh-xs);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:var(--primary-line)}
+.plan-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  padding:5px 14px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:650;letter-spacing:.04em;
+  color:#fff;background:var(--primary);box-shadow:var(--sh-primary);
+  white-space:nowrap;
+}
+.plan.is-featured{border-color:var(--primary);box-shadow:0 20px 48px rgba(47,86,214,.18)}
+.plan.is-featured:hover{box-shadow:0 26px 56px rgba(47,86,214,.22)}
+.plan-name{font-size:1.05rem;font-weight:650}
+.plan-desc{margin-top:6px;font-size:.9rem;color:var(--muted)}
+.plan-price{display:flex;align-items:flex-end;gap:5px;margin:var(--sp-5) 0 var(--sp-1)}
+.plan-currency{margin-bottom:7px;font-size:1.05rem;font-weight:650;color:var(--ink-2)}
+.plan-amount{font-size:2.6rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan-unit{margin-bottom:7px;font-size:.88rem;color:var(--muted)}
+.plan-note{min-height:20px;font-size:13px;color:var(--muted-2)}
+.plan-list{display:flex;flex-direction:column;gap:11px;margin:var(--sp-6) 0 var(--sp-7)}
+.plan-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:var(--ink-2);line-height:1.5}
+.plan-list svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--primary)}
+.plan-list li.is-muted{color:var(--muted-2)}
+.plan-list li.is-muted svg{color:var(--muted-2)}
+.plan .btn{margin-top:auto}
+
+.plans-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--sp-3) var(--sp-6);
+  margin-top:clamp(28px,3.5vw,44px);padding-top:var(--sp-6);
+  border-top:1px solid var(--border);
+  font-size:13.5px;color:var(--muted);
+}
+.plans-foot li{display:flex;align-items:center;gap:8px}
+.plans-foot svg{width:16px;height:16px;flex:none;color:var(--primary)}
+
+/* ============================== 常见问题 ============================== */
+.faq-list{display:flex;flex-direction:column;gap:var(--sp-3);max-width:820px;margin:0 auto}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.faq-item:hover{border-color:var(--primary-line)}
+.faq-item[open]{border-color:var(--primary-line);box-shadow:var(--sh-sm)}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);
+  padding:18px 20px;cursor:pointer;list-style:none;
+  font-size:1rem;font-weight:600;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-icon{width:20px;height:20px;flex:none;color:var(--primary);transition:transform var(--dur) var(--ease)}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-answer{padding:0 20px var(--sp-5);font-size:.95rem;line-height:1.75;color:var(--muted)}
+
+/* ============================== 页脚 ============================== */
+.site-footer{background:var(--ink);color:#b7c2d4;padding:clamp(48px,6vw,76px) 0 var(--sp-7);scroll-margin-top:var(--header-h)}
+.footer-grid{display:grid;grid-template-columns:1.7fr repeat(3,minmax(0,1fr));gap:var(--sp-7) var(--sp-6)}
+.footer-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:var(--sp-4);font-size:17px;font-weight:650;color:#fff}
+.footer-brand .brand-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.footer-about{max-width:34ch;font-size:.92rem;line-height:1.75;color:#95a2b6}
+.footer-col h3{margin-bottom:var(--sp-4);font-size:.82rem;font-weight:650;letter-spacing:.1em;color:#7f8da4}
+.footer-col ul{display:flex;flex-direction:column;gap:11px}
+.footer-col a{font-size:.92rem;color:#b7c2d4;transition:color var(--dur) var(--ease)}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);
+  margin-top:clamp(36px,4vw,56px);padding-top:var(--sp-6);
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:.85rem;color:#8492a8;
+}
+.footer-bottom p{font-size:.85rem}
+
+/* ============================== 响应式 ============================== */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--sp-9)}
+  .hero-sub{max-width:56ch}
+  .preview{max-width:620px}
+  .features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1.4fr repeat(3,minmax(0,1fr))}
+}
+
+@media (max-width:960px){
+  .plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}
+  .plan.is-featured{order:-1}
+  .plan-badge{top:-13px}
+}
+
+@media (max-width:880px){
+  :root{--gutter:20px}
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:var(--sp-2);
+    padding:var(--sp-3) var(--gutter) var(--sp-5);
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    box-shadow:var(--sh-md);
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur) var(--ease);
+  }
+  .nav.is-open{opacity:1;visibility:visible;transform:none}
+  .nav-list{flex-direction:column;align-items:stretch;gap:2px}
+  .nav-list a{padding:13px 14px;border-radius:var(--r-md);font-size:15px}
+  .nav-cta{margin:var(--sp-2) 0 0;width:100%}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-7) var(--sp-5)}
+  .footer-brand-col{grid-column:1 / -1}
+}
+
+@media (max-width:620px){
+  .features-grid{grid-template-columns:minmax(0,1fr)}
+  .preview-body{grid-template-columns:minmax(0,1fr);min-height:0}
+  .preview-side{display:none}
+  .preview-main{padding:var(--sp-4) var(--sp-4) var(--sp-5)}
+  .preview-float{right:8px;bottom:-18px;padding:9px 13px}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-meta{gap:var(--sp-2) var(--sp-4)}
+  .hero-meta li{font-size:13px}
+  .card{padding:var(--sp-5)}
+  .plan{padding:var(--sp-6) var(--sp-5)}
+  .faq-item summary{padding:16px;font-size:.96rem}
+  .faq-answer{padding:0 16px var(--sp-4)}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== 顶部导航 ============================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="小清墨云笔记 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2c3.4 3.2 5.6 6 5.6 8.9a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-5.7 5.6-8.9Z"/>
+          <path d="M9.6 13.6a2.6 2.6 0 0 0 2.4 2.4"/>
+        </svg>
+      </span>
+      <span class="brand-name">小清墨<span>云笔记</span></span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#home" class="is-active">首页</a></li>
+        <li><a href="#features">功能亮点</a></li>
+        <li><a href="#pricing">价格套餐</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="#pricing">免费开始</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="打开导航菜单">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================== 首屏 ============================== -->
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">全新 3.0 版本 · 双模编辑已上线</p>
+        <h1 id="heroTitle">把想法写下来，<em>剩下的交给小清墨</em></h1>
+        <p class="hero-sub">小清墨云笔记是一款轻盈的跨端笔记工具：Markdown 与富文本自由切换，多端实时同步，全库毫秒级搜索，离线也能安心书写。你只负责思考，整理与归档由它完成。</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">
+            免费开始使用
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6.5h16M4 12h16M4 17.5h10"/>
+            </svg>
+            查看功能亮点
+          </a>
+        </div>
+
+        <ul class="hero-meta">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            免费版永久可用，无需绑定支付方式
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            支持 Windows、macOS、iOS、Android 与网页端
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            导入 Markdown、Word、印象笔记一键完成
+          </li>
+        </ul>
+      </div>
+
+      <!-- 产品界面预览：纯 CSS + 内联 SVG 绘制 -->
+      <div class="preview reveal" style="--reveal-delay:.1s" aria-hidden="true">
+        <div class="preview-window">
+          <div class="preview-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="preview-bar-title">小清墨云笔记 · 工作台</span>
+          </div>
+          <div class="preview-body">
+            <aside class="preview-side">
+              <span class="side-item is-active">全部笔记</span>
+              <span class="side-item">今日待办</span>
+              <span class="side-item">产品灵感</span>
+              <span class="side-label">笔记本</span>
+              <span class="side-item">周会记录</span>
+              <span class="side-item">读书摘录</span>
+              <span class="side-item">项目资料</span>
+            </aside>
+            <div class="preview-main">
+              <div class="doc-head">
+                <span class="doc-title">产品设计周会记录</span>
+                <span class="doc-tag">已同步</span>
+              </div>
+              <div class="doc-line is-strong w-60"></div>
+              <div class="doc-line w-96"></div>
+              <div class="doc-line w-88"></div>
+              <div class="doc-line w-72"></div>
+              <div class="doc-quote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.2c3.4 3.2 5.6 6 5.6 8.9a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-5.7 5.6-8.9Z"/>
+                </svg>
+                <span>结论：把「快速记录」入口前置到首屏，减少两次点击。</span>
+              </div>
+              <div class="doc-line w-88"></div>
+              <div class="doc-line w-40"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-float">
+          <span class="preview-float-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </span>
+          <span>
+            <strong>已在 4 台设备同步</strong>
+            <span>3 秒前 · 自动保存完成</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 功能亮点 ============================== -->
+  <section class="section" id="features" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">功能亮点</p>
+        <h2 id="featuresTitle">为长时间写作而设计的六个细节</h2>
+        <p>不堆功能，只把真正影响记录效率的环节做扎实：写、找、同步、协作与找回。</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 18a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.4 9.5A4.25 4.25 0 0 1 17 18H7Z"/>
+              <path d="M12 15V9m0 0-2 2m2-2 2 2"/>
+            </svg>
+          </div>
+          <h3>多端实时同步</h3>
+          <p>手机、平板、电脑与网页端共享同一份内容，落笔即同步，切换设备无需等待，冲突自动合并。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h7"/>
+              <path d="m17.5 15.5 2 2-4 4H13.5v-2l4-4Z"/>
+            </svg>
+          </div>
+          <h3>Markdown 与富文本双模</h3>
+          <p>一份笔记两种写法，随时切换视图，快捷键与实时预览齐备，排版结果所见即所得。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"/>
+              <path d="m16 16 4 4"/>
+              <path d="M8.5 11h5"/>
+            </svg>
+          </div>
+          <h3>全库毫秒级搜索</h3>
+          <p>标题、正文、附件与标签统一检索，支持时间范围与笔记本筛选，十年前的摘录也能秒开。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5a3.5 3.5 0 0 1 3.5-3.5H12"/>
+              <path d="M19 11.5A3.5 3.5 0 0 1 15.5 15H12"/>
+              <path d="M9.5 9 12 6.5 14.5 9"/>
+              <path d="M14.5 15 12 17.5 9.5 15"/>
+            </svg>
+          </div>
+          <h3>离线照常书写</h3>
+          <p>没有网络也能新建、编辑与整理，恢复连接后按时间线自动合并，飞行途中不打断思路。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="3.2"/>
+              <path d="M4 19a5 5 0 0 1 10 0"/>
+              <path d="M16.5 8.5a3 3 0 0 1 0 6"/>
+              <path d="M18 19a4.6 4.6 0 0 0-2-3.8"/>
+            </svg>
+          </div>
+          <h3>团队协作共享</h3>
+          <p>共享笔记本、按段评论与提及提醒，权限可细到只读、可编辑，交接资料不必再发压缩包。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12a8 8 0 1 0 2.6-5.9"/>
+              <path d="M4 5v4h4"/>
+              <path d="M12 8.5V12l2.5 1.8"/>
+            </svg>
+          </div>
+          <h3>版本历史回溯</h3>
+          <p>每次保存自动生成快照，可对比差异并一键恢复，误删、误改都能在 30 天内找回。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 价格套餐 ============================== -->
+  <section class="section section-tint" id="pricing" aria-labelledby="pricingTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">价格套餐</p>
+        <h2 id="pricingTitle">按需选择，随时升级或降级</h2>
+        <p>三档套餐覆盖个人记录到团队协作，年付更划算，所有套餐均可先免费试用。</p>
+      </div>
+
+      <div class="billing-wrap reveal">
+        <div class="billing" role="group" aria-label="计费周期切换">
+          <button class="billing-btn is-active" type="button" data-billing="monthly" aria-pressed="true">月付</button>
+          <button class="billing-btn" type="button" data-billing="yearly" aria-pressed="false">
+            年付<span class="billing-save">省 34%</span>
+          </button>
+        </div>
+        <p class="billing-hint" id="billingHint">当前显示：按月计费，可随时取消</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal" aria-labelledby="planFree">
+          <h3 class="plan-name" id="planFree">免费版</h3>
+          <p class="plan-desc">适合刚开始建立记录习惯的个人用户</p>
+          <p class="plan-price">
+            <span class="plan-currency">¥</span>
+            <span class="plan-amount" data-monthly="0" data-yearly="0">0</span>
+            <span class="plan-unit">/ 月</span>
+          </p>
+          <p class="plan-note" data-monthly="永久免费，无需绑定支付方式" data-yearly="永久免费，无需绑定支付方式">永久免费，无需绑定支付方式</p>
+          <ul class="plan-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              2 台设备同步
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              500 条笔记，1GB 附件空间
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Markdown 与富文本双模编辑
+            </li>
+            <li class="is-muted">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              版本历史（仅保留 3 天）
+            </li>
+            <li class="is-muted">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              团队协作与共享笔记本
+            </li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#contact">免费开始</a>
+        </article>
+
+        <article class="plan is-featured reveal" style="--reveal-delay:.08s" aria-labelledby="planPro">
+          <span class="plan-badge">推荐</span>
+          <h3 class="plan-name" id="planPro">专业版</h3>
+          <p class="plan-desc">适合重度记录与知识管理需求的个人用户</p>
+          <p class="plan-price">
+            <span class="plan-currency">¥</span>
+            <span class="plan-amount" data-monthly="29" data-yearly="19">29</span>
+            <span class="plan-unit">/ 月</span>
+          </p>
+          <p class="plan-note" data-monthly="按月计费，随时取消" data-yearly="按年计费 ¥228 / 年，省 34%">按月计费，随时取消</p>
+          <ul class="plan-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              无限设备同步，笔记数量不限
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              100GB 附件空间，单文件 1GB
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              版本历史 30 天，可对比与回滚
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              全库搜索与智能标签
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              离线模式与 PDF、Markdown 导出
+            </li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#contact">开始 14 天试用</a>
+        </article>
+
+        <article class="plan reveal" style="--reveal-delay:.16s" aria-labelledby="planTeam">
+          <h3 class="plan-name" id="planTeam">团队版</h3>
+          <p class="plan-desc">适合需要统一沉淀资料的小团队与工作室</p>
+          <p class="plan-price">
+            <span class="plan-currency">¥</span>
+            <span class="plan-amount" data-monthly="69" data-yearly="49">69</span>
+            <span class="plan-unit">/ 人 / 月</span>
+          </p>
+          <p class="plan-note" data-monthly="按月计费，随时取消" data-yearly="按年计费 ¥588 / 人 / 年，省 29%">按月计费，随时取消</p>
+          <ul class="plan-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              含专业版全部功能
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              共享笔记本与三级权限管理
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              成员评论、提及提醒与变更记录
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              团队空间 500GB，可扩容
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              专属客服与迁移协助
+            </li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#contact">联系顾问</a>
+        </article>
+      </div>
+
+      <ul class="plans-foot reveal">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.4 7 9 4.1-1.6 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          传输与存储全程加密
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v4h4"/></svg>
+          7 天内无理由退款
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg>
+          支持对公转账与发票
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== 常见问题 ============================== -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">常见问题</p>
+        <h2 id="faqTitle">关于小清墨，你可能想知道的</h2>
+        <p>没有找到答案？在页面底部联系我们，工作日两小时内回复。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal" open>
+          <summary>
+            免费版和付费版的主要差别是什么？
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p class="faq-answer">免费版包含完整的双模编辑、2 台设备同步与 500 条笔记，足够日常使用。付费版主要在同步设备数、附件空间、版本历史时长以及团队协作能力上做了扩展。</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            年付是如何计费的，可以中途退款吗？
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p class="faq-answer">年付按整年一次性结算，价格已按折扣后折算为每月单价显示。购买后 7 天内可无理由申请全额退款，之后按剩余未使用月份折算处理。</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            离线编辑的内容会不会丢失或冲突？
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p class="faq-answer">离线编辑会先写入本地存储，恢复连接后按时间线自动合并；同一段落被两处修改时会保留两个版本并提示你确认，不会直接覆盖任何一方的内容。</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            我的笔记数据安全吗？可以导出吗？
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p class="faq-answer">笔记在传输与存储阶段全程加密，支持开启二次验证。数据始终归你所有，可随时整库导出为 Markdown 与 PDF，也可一键导入 Word、印象笔记等格式。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== 页脚 ============================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="#home" aria-label="小清墨云笔记 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.2c3.4 3.2 5.6 6 5.6 8.9a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-5.7 5.6-8.9Z"/>
+              <path d="M9.6 13.6a2.6 2.6 0 0 0 2.4 2.4"/>
+            </svg>
+          </span>
+          <span>小清墨云笔记</span>
+        </a>
+        <p class="footer-about">一款为长时间写作而打磨的云笔记工具。把记录、整理、检索与协作放在一个安静的空间里，让你的想法留得更久一些。</p>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footerProduct">
+        <h3 id="footerProduct">产品</h3>
+        <ul>
+          <li><a href="#features">功能亮点</a></li>
+          <li><a href="#pricing">价格套餐</a></li>
+          <li><a href="#home">客户端下载</a></li>
+          <li><a href="#faq">更新日志</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footerResource">
+        <h3 id="footerResource">资源</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#features">使用指南</a></li>
+          <li><a href="#faq">导入与迁移</a></li>
+          <li><a href="#contact">开发者文档</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footerCompany">
+        <h3 id="footerCompany">公司</h3>
+        <ul>
+          <li><a href="#contact">关于我们</a></li>
+          <li><a href="#contact">联系我们</a></li>
+          <li><a href="#contact">隐私政策</a></li>
+          <li><a href="#contact">服务条款</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 小清墨云笔记 · 保留所有权利</p>
+      <p>本页面为产品演示落地页，数据与套餐仅作展示示例。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  var header = doc.getElementById('siteHeader');
+  var nav = doc.getElementById('primaryNav');
+  var toggle = doc.getElementById('navToggle');
+
+  /* ---------- 滚动时导航栏吸顶态 ---------- */
+  function syncHeader() {
+    if (window.scrollY > 6) {
+      header.classList.add('is-scrolled');
+    } else {
+      header.classList.remove('is-scrolled');
+    }
+  }
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  /* ---------- 移动端导航开关 ---------- */
+  function closeNav() {
+    if (!nav.classList.contains('is-open')) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '打开导航菜单');
+  }
+  function openNav() {
+    nav.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', '关闭导航菜单');
+  }
+  toggle.addEventListener('click', function () {
+    if (nav.classList.contains('is-open')) {
+      closeNav();
+    } else {
+      openNav();
+    }
+  });
+  nav.addEventListener('click', function (event) {
+    var link = event.target.closest('a');
+    if (link && window.matchMedia('(max-width: 880px)').matches) {
+      closeNav();
+    }
+  });
+  doc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeNav();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 880) closeNav();
+  });
+
+  /* ---------- 价格套餐：月付 / 年付切换 ---------- */
+  var billingBtns = Array.prototype.slice.call(doc.querySelectorAll('.billing-btn'));
+  var priceNodes = Array.prototype.slice.call(doc.querySelectorAll('[data-monthly]'));
+  var billingHint = doc.getElementById('billingHint');
+
+  function setBilling(mode) {
+    billingBtns.forEach(function (btn) {
+      var active = btn.getAttribute('data-billing') === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    priceNodes.forEach(function (node) {
+      var value = node.getAttribute('data-' + mode);
+      if (value !== null) node.textContent = value;
+    });
+    if (billingHint) {
+      billingHint.textContent = mode === 'yearly'
+        ? '当前显示：按年计费，一次结算享折扣价'
+        : '当前显示：按月计费，可随时取消';
+    }
+  }
+  billingBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setBilling(btn.getAttribute('data-billing'));
+    });
+  });
+
+  /* ---------- 入场动效 ---------- */
+  var reveals = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+  function revealAll() {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+    /* 兜底：截图、打印或观察器未触发时，3 秒后强制显示全部内容 */
+    window.setTimeout(function () {
+      revealAll();
+      revealObserver.disconnect();
+    }, 3000);
+  } else {
+    revealAll();
+  }
+
+  /* ---------- 导航高亮当前区块 ---------- */
+  var navLinks = Array.prototype.slice.call(doc.querySelectorAll('.nav-list a[href^="#"]'));
+  var sections = navLinks
+    .map(function (a) { return doc.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        navLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (section) { spy.observe(section); });
+  }
+})();
+</script>
+</body>
+</html>
