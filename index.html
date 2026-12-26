@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>端口映射测试页</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6572;
+    --primary: #2f6feb;
+    --border: #e3e7ec;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 8px 28px rgba(20, 30, 50, 0.06);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--primary);
+    background: rgba(47, 111, 235, 0.08);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  h1 {
+    margin: 20px 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: #f0f3f7;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    color: var(--text);
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  footer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge"><span class="dot" aria-hidden="true"></span>服务运行中</span>
+  <h1>端口映射测试页</h1>
+  <p>该页面由云电脑上运行的本地 HTTP 服务返回，监听地址为 <code>127.0.0.1:32080</code>，用于验证域名端口映射是否生效。</p>
+  <ul>
+    <li>本地监听：<code>127.0.0.1:32080</code></li>
+    <li>访问路径：<code>/</code></li>
+    <li>响应状态：HTTP 200</li>
+  </ul>
+  <footer>NewEra Copilot 端口映射测试</footer>
+</main>
+</body>
+</html>
