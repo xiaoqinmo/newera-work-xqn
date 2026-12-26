@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小清墨 · 新启年工作室网站运维</title>
+<meta name="description" content="小清墨，新启年工作室（NewEra Studio）网站运维。负责工作室 11 个公益站点与工具站的日常运行、发布与维护。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23C05A32'/%3E%3Cpath d='M20 42c6-4 8-10 8-18 4 5 6 9 6 13 3-2 5-5 6-8 2 9-3 17-12 17-4 0-6-1-8-4z' fill='%23FBF6EF'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FBF6EF;
+    --cream-2:#F4EBDF;
+    --ink:#2B2420;
+    --muted:#7E7166;
+    --accent:#C05A32;
+    --accent-soft:#F0D9CB;
+    --sage:#8A9A7B;
+    --line:rgba(43,36,32,.10);
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-size:16.5px;line-height:1.75;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+  .glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+
+  /* ---------- top bar ---------- */
+  .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding:26px 0 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--serif);
+    font-size:19px;letter-spacing:.04em}
+  .brand i{width:30px;height:30px;border-radius:11px;background:var(--accent);display:grid;place-items:center;
+    font-style:normal;color:#fff;font-size:14px;font-family:var(--sans)}
+  .top a.mail{font-size:14.5px;color:var(--muted);text-decoration:none;padding:11px 18px;border-radius:999px;
+    background:rgba(192,90,50,.07);transition:background .25s,color .25s;min-height:44px;display:inline-flex;align-items:center}
+  .top a.mail:hover{background:var(--accent);color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:70px 0 40px}
+  .hero .glow.g1{width:520px;height:520px;background:rgba(192,90,50,.16);top:-80px;right:-160px}
+  .hero .glow.g2{width:360px;height:360px;background:rgba(138,154,123,.20);bottom:-120px;left:-140px}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;
+    gap:clamp(24px,4vw,64px);align-items:center}
+  .kicker{font-size:13.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,6.4vw,80px);line-height:1.06;
+    letter-spacing:.01em;margin:0 0 22px}
+  h1 .soft{display:block;font-size:.42em;color:var(--muted);letter-spacing:.06em;margin-top:16px;font-weight:400}
+  .lede{font-size:17px;color:#4A413A;max-width:33em;margin:0 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:13px 26px;border-radius:999px;
+    text-decoration:none;font-size:15.5px;transition:transform .2s,background .25s,color .25s,box-shadow .25s}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 14px 26px -16px rgba(192,90,50,.9)}
+  .btn.primary:hover{background:#A84B27;transform:translateY(-2px)}
+  .btn.ghost{color:var(--ink);background:rgba(43,36,32,.05)}
+  .btn.ghost:hover{background:rgba(43,36,32,.10);transform:translateY(-2px)}
+  .btn:focus-visible,.top a.mail:focus-visible,.site:focus-visible,.prod-link:focus-visible,.brand:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px}
+
+  .portrait{position:relative;justify-self:end;width:100%;max-width:430px;margin-right:clamp(0px,2vw,26px)}
+  .portrait::before{content:"";position:absolute;inset:-26px -22px 34px -30px;border-radius:280px 280px 60px 240px;
+    background:linear-gradient(150deg,var(--accent-soft),rgba(138,154,123,.30));z-index:0}
+  .portrait img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;
+    border-radius:270px 270px 44px 250px;box-shadow:0 40px 70px -44px rgba(60,38,22,.65)}
+  .badge{position:absolute;z-index:2;left:-18px;bottom:34px;background:#fff;border-radius:22px;
+    padding:13px 20px;box-shadow:0 20px 40px -26px rgba(60,38,22,.6);font-size:14px;line-height:1.45}
+  .badge b{font-family:var(--serif);font-size:19px;display:block;font-weight:600}
+  .badge span{color:var(--muted)}
+
+  /* ---------- section frame ---------- */
+  section{position:relative}
+  .sec{padding:clamp(56px,8vw,104px) 0}
+  .sec-title{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.28;
+    margin:0 0 14px;letter-spacing:.01em}
+  .sec-note{color:var(--muted);max-width:34em;margin:0}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:.62fr 1fr;gap:clamp(26px,5vw,72px);align-items:start}
+  .about p{margin:0 0 18px;color:#463D36}
+  .about p:last-child{margin-bottom:0}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .fact{background:rgba(138,154,123,.16);border-radius:999px;padding:9px 18px;font-size:14.5px;color:#4E5745}
+
+  /* ---------- products ---------- */
+  .products{background:linear-gradient(180deg,rgba(244,235,223,0),rgba(244,235,223,.9) 30%,rgba(244,235,223,.9) 70%,rgba(244,235,223,0));
+    border-radius:56px;padding:clamp(48px,7vw,88px) 0}
+  .prod-list{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,30px);margin-top:44px}
+  .prod{display:grid;grid-template-columns:112px 1fr auto;gap:clamp(16px,2.6vw,38px);align-items:center;
+    background:#fff;border-radius:34px;padding:clamp(22px,2.6vw,34px) clamp(24px,3vw,40px);
+    box-shadow:0 26px 50px -40px rgba(60,38,22,.55);transition:transform .28s,box-shadow .28s}
+  .prod:nth-child(1){margin-right:clamp(0px,7vw,96px)}
+  .prod:nth-child(2){margin-left:clamp(0px,5vw,68px)}
+  .prod:nth-child(3){margin-right:clamp(0px,3vw,40px)}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 34px 58px -36px rgba(60,38,22,.5)}
+  .prod-mark{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-family:var(--serif);
+    font-size:30px;color:#fff;letter-spacing:.02em}
+  .prod:nth-child(1) .prod-mark{background:linear-gradient(145deg,#C05A32,#9E4322)}
+  .prod:nth-child(2) .prod-mark{background:linear-gradient(145deg,#8A9A7B,#6B7A5E)}
+  .prod:nth-child(3) .prod-mark{background:linear-gradient(145deg,#3A332D,#544A40)}
+  .prod h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,26px);font-weight:600;margin:0 0 8px}
+  .prod p{margin:0;color:var(--muted);font-size:15.5px}
+  .prod-link{white-space:nowrap;text-decoration:none;font-size:14.5px;color:var(--accent);
+    padding:12px 20px;border-radius:999px;background:rgba(192,90,50,.08);min-height:44px;
+    display:inline-flex;align-items:center;transition:background .25s,color .25s}
+  .prod-link:hover{background:var(--accent);color:#fff}
+
+  /* ---------- sites ---------- */
+  .sites-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+  .site-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);margin-top:42px}
+  .site-col:last-child{margin-top:clamp(0px,4vw,56px)}
+  .site{display:flex;align-items:center;gap:16px;text-decoration:none;padding:15px 18px;border-radius:22px;
+    min-height:60px;transition:background .25s,transform .25s}
+  .site:hover{background:#fff;transform:translateX(6px);box-shadow:0 20px 38px -34px rgba(60,38,22,.7)}
+  .site .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--accent-soft);
+    transition:background .25s,transform .25s}
+  .site:hover .dot{background:var(--accent);transform:scale(1.25)}
+  .site .nm{font-family:var(--serif);font-size:17.5px;line-height:1.4}
+  .site .nm small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .site .go{margin-left:auto;font-size:13px;color:var(--muted);opacity:0;transition:opacity .25s}
+  .site:hover .go{opacity:1}
+  .site.tools .nm{color:var(--accent)}
+
+  /* ---------- contact ---------- */
+  .contact{position:relative;overflow:hidden;border-radius:56px;margin:0 0 clamp(48px,7vw,84px);
+    background:linear-gradient(140deg,#2B2420,#3E352E);color:#F6EDE3;padding:clamp(46px,7vw,88px) clamp(26px,5vw,72px)}
+  .contact .glow.g3{width:420px;height:420px;background:rgba(192,90,50,.35);right:-120px;top:-140px}
+  .contact-in{position:relative;z-index:2;max-width:640px}
+  .contact h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.3;margin:0 0 16px}
+  .contact p{color:rgba(246,237,227,.72);margin:0 0 30px}
+  .contact .btn.primary{box-shadow:none}
+  .contact .btn.ghost{background:rgba(246,237,227,.12);color:#F6EDE3}
+  .contact .btn.ghost:hover{background:rgba(246,237,227,.2)}
+
+  footer{padding:0 0 56px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:46px}
+    .portrait{justify-self:start;max-width:min(400px,88%);margin:0}
+    .badge{left:auto;right:-6px;bottom:-14px}
+    .about{grid-template-columns:1fr;gap:30px}
+    .site-cols{grid-template-columns:1fr;gap:6px}
+    .site-col:last-child{margin-top:0}
+    .prod{grid-template-columns:76px 1fr;row-gap:18px}
+    .prod-mark{width:68px;height:68px;border-radius:22px;font-size:22px}
+    .prod-link{grid-column:1/-1;justify-self:start}
+    .prod:nth-child(n){margin-left:0;margin-right:0}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    body{font-size:16px}
+    .top{padding-top:20px}
+    .top a.mail{padding:11px 16px;font-size:14px}
+    .hero{padding:44px 0 20px}
+    h1{font-size:clamp(42px,13vw,56px)}
+    .badge{position:static;margin-top:18px;display:inline-block;box-shadow:none;background:var(--cream-2)}
+    .portrait::before{inset:-16px -12px 24px -18px}
+    .sec{padding:52px 0}
+    .products{border-radius:40px}
+    .contact{border-radius:40px;margin-left:0;margin-right:0}
+    .site{padding:14px 12px}
+    .site .go{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><i>墨</i>小清墨</a>
+    <a class="mail" href="mailto:3627236036@qq.com">写信给我</a>
+  </header>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">NewEra Studio · 网站运维</p>
+        <h1>小清墨
+          <span class="soft">让每一个站点，都能安稳地亮着。</span>
+        </h1>
+        <p class="lede">我在新启年工作室负责网站运维：把站点发布上线、盯住访问与证书、修好每一个半夜报警的小毛病。工作室的公益站点与工具站，日常都在我手上跑着。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#sites">看看我在维护的站点</a>
+          <a class="btn ghost" href="mailto:3627236036@qq.com">3627236036@qq.com</a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="assets/avatar.jpg" alt="小清墨的头像" width="1080" height="1080">
+        <figcaption class="badge"><b>小清墨</b><span>网站运维 · 新启年工作室</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="sec-title">关于我</h2>
+        <p class="sec-note">一个把「稳定」当成作品的人。</p>
+      </div>
+      <div>
+        <p>我加入新启年工作室，做的是最不显眼、却最不能停的那部分工作——网站运维。域名解析、静态托管、HTTPS 证书、发布流程、故障排查，都是我的日常。</p>
+        <p>新启年工作室是一家成立于 2026 年 2 月 5 日的公益性质工作室，英文名 NewEra Studio。工作室有 3 款自研产品和 11 个公益站点，我负责这些站点的运行与维护，也顺手把新启年工具站一起照看着。</p>
+        <p>如果你发现某个站点打不开、样式错乱、证书过期，直接发邮件告诉我，我会尽快处理。</p>
+        <div class="facts">
+          <span class="fact">网站运维</span>
+          <span class="fact">静态托管与发布</span>
+          <span class="fact">HTTPS 与解析</span>
+          <span class="fact">故障排查</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <h2 class="sec-title">工作室的自研产品</h2>
+      <p class="sec-note">三款产品，主作者 Karlmayer，代码都开源在 GitHub 上。</p>
+
+      <div class="prod-list">
+        <article class="prod">
+          <div class="prod-mark" aria-hidden="true">S</div>
+          <div>
+            <h3>SevenEndpoint</h3>
+            <p>终端安全软件，实时防护与行为拦截，理念是「拦截而不删除」。</p>
+          </div>
+          <a class="prod-link" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">访问官网</a>
+        </article>
+
+        <article class="prod">
+          <div class="prod-mark" aria-hidden="true">E</div>
+          <div>
+            <h3>EduGuard</h3>
+            <p>面向教室场景的安防监控系统，支持实时预览、回放与哨兵模式。</p>
+          </div>
+          <a class="prod-link" href="https://github.com/WinDF-NES/EduGuard" target="_blank" rel="noopener">查看源码</a>
+        </article>
+
+        <article class="prod">
+          <div class="prod-mark" aria-hidden="true">N</div>
+          <div>
+            <h3>NEmanager</h3>
+            <p>Windows 系统管理工具，实时仪表盘、DLL 注入与系统工具箱。</p>
+          </div>
+          <a class="prod-link" href="https://github.com/max257026-svg/NE-Manager" target="_blank" rel="noopener">查看源码</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sites">
+    <div class="wrap">
+      <div class="sites-head">
+        <div>
+          <h2 class="sec-title">我在维护的站点</h2>
+          <p class="sec-note">新启年工作室的 11 个公益站点，外加一个新启年工具站。</p>
+        </div>
+        <p class="sec-note">点一下就能过去看看</p>
+      </div>
+
+      <div class="site-cols">
+        <div class="site-col">
+          <a class="site" href="https://www.newera2625.top/" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">新启年工作室官网<small>newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://sso.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">账号中心（SSO）<small>sso.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://api.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">API 开放平台<small>api.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://cdn.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">CDN 加速与静态托管<small>cdn.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://dns.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">免费二级域名<small>dns.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://cloud.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">云电脑<small>cloud.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+        </div>
+
+        <div class="site-col">
+          <a class="site" href="https://mail.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">电子邮箱<small>mail.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://mozhu.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">墨竹论坛<small>mozhu.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://mc.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">MC 服务器<small>mc.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://ai.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">AI 助手（NewEra Copilot）<small>ai.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">SevenEndpoint 杀毒软件<small>sevenep.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+          <a class="site tools" href="https://tools.newera2625.top" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="nm">新启年工具站<small>tools.newera2625.top</small></span>
+            <span class="go">前往 →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="contact">
+      <span class="glow g3"></span>
+      <div class="contact-in">
+        <h2>站点出问题了？写封信给我。</h2>
+        <p>打不开、变慢了、证书到期、页面样式错乱，都可以直接发邮件。我通常在当天回复。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="mailto:3627236036@qq.com">发送邮件</a>
+          <a class="btn ghost" href="https://www.newera2625.top/" target="_blank" rel="noopener">回到工作室官网</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>小清墨 · 新启年工作室（NewEra Studio）网站运维</span>
+    <span><a href="mailto:3627236036@qq.com">3627236036@qq.com</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var links = document.querySelectorAll('a[href^="#"]');
+    Array.prototype.forEach.call(links, function (link) {
+      link.addEventListener('click', function (e) {
+        var id = link.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target) { return; }
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
