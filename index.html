@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小清墨 · 新启年工作室 · 网站运维</title>
+<meta name="description" content="小清墨，新启年工作室网站运维。照看公益站点的上线、解析、证书与日常巡检，让每个页面都能安静地被打开。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAF5EC'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23C4693F'/%3E%3Ccircle cx='26' cy='26' r='5' fill='%23FAF5EC' opacity='.8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF5EC;
+    --paper-2:#F3E9DA;
+    --ink:#1F2B25;
+    --ink-soft:#5E6C63;
+    --clay:#C4693F;
+    --clay-soft:#E7B79A;
+    --sage:#8FA68B;
+    --sage-soft:#DCE6D5;
+    --cream:#FFFDF8;
+    --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em;margin:0;}
+  p{margin:0;}
+  ::selection{background:var(--clay-soft);color:var(--ink);}
+
+  .wrap{width:min(1120px,100% - 48px);margin-inline:auto;}
+  @media (max-width:640px){ .wrap{width:min(1120px,100% - 40px);} }
+
+  /* 顶部导航 */
+  .site-head{
+    position:sticky;top:0;z-index:30;
+    padding:18px 0 10px;
+    background:linear-gradient(to bottom,rgba(250,245,236,.92) 60%,rgba(250,245,236,0));
+    backdrop-filter:blur(6px);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:rgba(255,253,248,.82);
+    border:1px solid rgba(31,43,37,.07);
+    border-radius:999px;
+    padding:8px 10px 8px 22px;
+    box-shadow:0 12px 30px -22px rgba(31,43,37,.5);
+  }
+  .brand{
+    font-family:var(--serif);font-size:19px;letter-spacing:.08em;
+    display:flex;align-items:center;gap:9px;text-decoration:none;
+  }
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--clay);display:block;}
+  .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+    font-size:15px;color:var(--ink-soft);text-decoration:none;border-radius:999px;
+    transition:color .25s ease,background .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--paper-2);}
+  .nav-links a:focus-visible,.btn:focus-visible,.btn-ghost:focus-visible,.mail-link:focus-visible,.chip:focus-visible,.foot-link:focus-visible{
+    outline:2px solid var(--clay);outline-offset:3px;
+  }
+  @media (max-width:640px){
+    .nav{padding:6px 8px 6px 16px;gap:8px;}
+    .brand{font-size:17px;}
+    .nav-links a{padding:0 9px;font-size:14px;min-height:44px;}
+  }
+
+  /* 首屏 */
+  .hero{
+    position:relative;
+    padding:70px 0 40px;
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:30px;
+    align-items:center;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-60px -10% auto -30%;height:620px;
+    background:radial-gradient(48% 52% at 28% 38%,rgba(231,183,154,.42),transparent 70%),
+               radial-gradient(40% 44% at 72% 22%,rgba(220,230,213,.85),transparent 72%);
+    filter:blur(4px);z-index:-1;pointer-events:none;
+  }
+  .hero-role{
+    font-size:15.5px;color:var(--clay);letter-spacing:.06em;margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-role span{width:34px;height:1px;background:var(--clay);opacity:.55;}
+  .hero h1{
+    font-size:clamp(38px,5.6vw,68px);
+    line-height:1.22;
+    letter-spacing:.01em;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--clay);position:relative;white-space:nowrap;
+  }
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.04em;height:.16em;
+    background:linear-gradient(to right,rgba(231,183,154,.75),rgba(231,183,154,.15));
+    border-radius:999px;z-index:-1;
+  }
+  .hero-lede{
+    margin-top:26px;max-width:29em;color:var(--ink-soft);font-size:17px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:0 26px;border-radius:999px;
+    background:var(--ink);color:var(--cream);text-decoration:none;font-size:16px;
+    transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+    box-shadow:0 14px 26px -18px rgba(31,43,37,.9);
+  }
+  .btn:hover{background:#2C3E34;transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:0 24px;border-radius:999px;
+    background:rgba(255,253,248,.7);border:1px solid rgba(31,43,37,.12);
+    color:var(--ink);text-decoration:none;font-size:16px;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .btn-ghost:hover{background:#fff;border-color:rgba(196,105,63,.5);transform:translateY(-2px);}
+  .btn-ghost:active{transform:translateY(0);}
+
+  /* 肖像 */
+  .portrait{
+    position:relative;justify-self:center;width:min(400px,100%);
+    margin-top:-18px;
+  }
+  .portrait .blob{
+    position:absolute;inset:-9% -7% -3% -9%;
+    background:radial-gradient(circle at 32% 28%,#E6D3BC,#D9C3A6 62%,#CBB293);
+    border-radius:56% 44% 52% 48% / 48% 54% 46% 52%;
+    transform:rotate(-6deg);
+    box-shadow:inset 0 -20px 50px rgba(120,90,60,.14);
+  }
+  .portrait .frame{
+    position:relative;
+    border-radius:52% 48% 46% 54% / 50% 48% 52% 50%;
+    overflow:hidden;
+    aspect-ratio:1/1;
+    background:var(--paper-2);
+    box-shadow:0 40px 70px -40px rgba(80,60,40,.6);
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;}
+  .portrait .fallback{
+    display:none;width:100%;height:100%;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:96px;color:var(--clay);
+  }
+  .portrait.is-fallback .fallback{display:flex;}
+  .portrait.is-fallback img{display:none;}
+  .note{
+    position:absolute;left:-6%;bottom:6%;
+    background:var(--cream);border-radius:22px;
+    padding:14px 20px;
+    box-shadow:0 22px 40px -26px rgba(31,43,37,.65);
+    transform:rotate(-4deg);
+    max-width:230px;
+  }
+  .note strong{font-family:var(--serif);font-size:18px;display:block;line-height:1.4;}
+  .note small{color:var(--ink-soft);font-size:13.5px;letter-spacing:.02em;}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding:46px 0 26px;gap:44px;}
+    .portrait{width:min(320px,84%);margin-top:0;order:-1;}
+    .note{left:-4%;bottom:2%;padding:11px 16px;}
+    .note strong{font-size:16px;}
+  }
+
+  /* 通用区块 */
+  section{padding:96px 0;}
+  .sec-title{
+    font-size:clamp(28px,3.4vw,40px);line-height:1.35;
+  }
+  .sec-title em{font-style:normal;color:var(--clay);}
+  .lead{color:var(--ink-soft);font-size:17px;}
+  @media (max-width:900px){ section{padding:70px 0;} }
+
+  /* 关于 */
+  .about{display:grid;grid-template-columns:.62fr 1fr;gap:56px;align-items:start;}
+  .about .side{position:sticky;top:110px;}
+  .about .side p{margin-top:18px;color:var(--ink-soft);font-size:15.5px;max-width:16em;}
+  .about-body p + p{margin-top:22px;}
+  .about-body .quote{
+    margin-top:34px;padding:26px 30px;border-radius:26px;
+    background:linear-gradient(135deg,var(--sage-soft),rgba(243,233,218,.7));
+    font-family:var(--serif);font-size:20px;line-height:1.7;color:#2C3A32;
+  }
+  @media (max-width:900px){
+    .about{grid-template-columns:1fr;gap:26px;}
+    .about .side{position:static;}
+    .about-body .quote{font-size:18px;padding:22px 22px;border-radius:22px;}
+  }
+
+  /* 日常工作 */
+  .work{background:linear-gradient(to bottom,rgba(243,233,218,.75),rgba(243,233,218,0) 78%);}
+  .work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;}
+  .work-head .lead{max-width:26em;}
+  .duties{list-style:none;margin:0;padding:0;}
+  .duty{
+    display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);
+    gap:20px 48px;padding:30px 0;align-items:baseline;
+    border-top:1px solid rgba(31,43,37,.1);
+    transition:transform .3s ease;
+  }
+  .duty:last-child{border-bottom:1px solid rgba(31,43,37,.1);}
+  .duty h3{font-size:clamp(21px,2.2vw,26px);display:flex;align-items:center;gap:12px;}
+  .duty h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--sage);}
+  .duty:nth-child(2n) h3 i{background:var(--clay-soft);}
+  .duty p{color:var(--ink-soft);font-size:16px;max-width:34em;}
+  .duty:hover{transform:translateX(6px);}
+  @media (max-width:760px){
+    .duty{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+    .duty:hover{transform:none;}
+  }
+
+  /* 公益站点 */
+  .sites{display:grid;grid-template-columns:1fr minmax(0,.86fr);gap:60px;align-items:center;}
+  .site-blobs{position:relative;}
+  .site-blobs::before{
+    content:"";position:absolute;inset:-8% -6%;z-index:-1;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;
+    background:radial-gradient(circle at 70% 30%,rgba(231,183,154,.55),rgba(220,230,213,.85) 70%);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:12px;}
+  .chip{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 20px;
+    border-radius:999px;background:rgba(255,253,248,.85);
+    border:1px solid rgba(31,43,37,.09);
+    text-decoration:none;font-size:15.5px;color:var(--ink);
+    transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .chip:hover{background:#fff;border-color:rgba(196,105,63,.45);transform:translateY(-2px);box-shadow:0 16px 26px -22px rgba(31,43,37,.9);}
+  .chip:active{transform:translateY(0);}
+  .chip b{font-weight:500;}
+  .chip span{color:var(--ink-soft);font-size:13.5px;margin-left:8px;}
+  @media (max-width:900px){ .sites{grid-template-columns:1fr;gap:34px;} }
+
+  /* 能力与工具 */
+  .skills{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;}
+  .skill{
+    padding:32px 34px;border-radius:30px;
+    background:var(--cream);
+    box-shadow:0 26px 50px -44px rgba(31,43,37,.85);
+  }
+  .skill h3{font-size:22px;margin-bottom:14px;}
+  .skill p{color:var(--ink-soft);font-size:16px;}
+  .skill.a{grid-column:span 7;background:linear-gradient(140deg,#FFFDF8,#F6EADD);}
+  .skill.b{grid-column:span 5;margin-top:34px;background:linear-gradient(140deg,#F1F4EC,#E2EBDB);}
+  .skill.c{grid-column:4 / span 9;margin-top:-8px;background:linear-gradient(140deg,#FFFDF8,#F7EFE4);}
+  .skill p b{color:var(--ink);font-weight:500;}
+  @media (max-width:900px){
+    .skill.a,.skill.b,.skill.c{grid-column:1 / -1;margin-top:0;}
+    .skill{padding:26px 24px;border-radius:24px;}
+  }
+
+  /* 联系 */
+  .contact{
+    position:relative;overflow:hidden;
+    border-radius:40px;
+    background:linear-gradient(150deg,#243128,#1B2620 60%,#26332A);
+    color:#F4EFE4;
+    padding:64px 56px;
+  }
+  .contact::after{
+    content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(196,105,63,.5),transparent 68%);
+  }
+  .contact h2{font-size:clamp(28px,3.6vw,42px);color:#FBF6EC;max-width:18em;}
+  .contact p{margin-top:18px;color:#C8CEC2;max-width:32em;}
+  .mail-link{
+    display:inline-flex;align-items:center;gap:12px;margin-top:34px;
+    font-family:var(--serif);font-size:clamp(22px,3vw,32px);
+    color:#F6E7D6;text-decoration:none;
+    border-bottom:1px solid rgba(246,231,214,.35);
+    padding-bottom:6px;min-height:44px;
+    transition:color .25s ease,border-color .25s ease;
+    word-break:break-all;
+  }
+  .mail-link:hover{color:#fff;border-color:var(--clay-soft);}
+  .contact .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;position:relative;z-index:1;}
+  .foot-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;
+    background:rgba(244,239,228,.1);color:#EFE8DA;text-decoration:none;font-size:15.5px;
+    transition:background .25s ease,transform .25s ease;
+  }
+  .foot-link:hover{background:rgba(244,239,228,.2);transform:translateY(-2px);}
+  .foot-link:active{transform:translateY(0);}
+  @media (max-width:640px){
+    .contact{padding:44px 26px;border-radius:30px;}
+  }
+
+  footer{
+    padding:56px 0 64px;
+    display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;
+    color:var(--ink-soft);font-size:14.5px;
+  }
+  footer .sig{font-family:var(--serif);font-size:17px;color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top"><i></i>小清墨</a>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#work">日常</a></li>
+      <li><a href="#sites">站点</a></li>
+      <li><a href="#skills">工具</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-role"><span></span>新启年工作室 · 网站运维</p>
+      <h1 id="hero-title">把站点<em>照看</em>好，<br>让它安静地<em>一直在</em>。</h1>
+      <p class="hero-lede">我是小清墨，在新启年工作室负责网站的日常运维。上线、解析、证书、巡检，都是我一天里要过一遍的事——页面能打开，是件很朴素也很要紧的事。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">写信给我</a>
+        <a class="btn-ghost" href="#work">看看我的日常</a>
+      </div>
+    </div>
+    <figure class="portrait" id="portrait">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="frame">
+        <img src="https://sso.newera2625.top/avatars/avatar_7_5ba80bfa.jpg" alt="小清墨的头像" width="400" height="400" loading="eager">
+        <div class="fallback" aria-hidden="true">清</div>
+      </div>
+      <figcaption class="note">
+        <strong>小清墨</strong>
+        <small>网站运维 · 新启年工作室</small>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="about" class="wrap" aria-labelledby="about-title">
+    <div class="about">
+      <div class="side">
+        <h2 class="sec-title" id="about-title">关于<em>我</em></h2>
+        <p>一个习惯先确认链接能不能打开，再去想别的事的人。</p>
+      </div>
+      <div class="about-body">
+        <p class="lead">新启年工作室是公益性质的工作室，做了不少免费的站点和服务。我在里面做网站运维，工作说起来不复杂：让这些站点稳稳地在那儿，随时可以访问。</p>
+        <p>我的日常大多和浏览器、终端、控制台打交道。把静态页面部署上去，配置域名解析，开好 HTTPS，再一页一页点过去，看有没有破图、有没有加载不出来。出了问题先复现，找到原因再改，改完再验证一次。</p>
+        <p>我不写很花的东西，更在意细节：页面在手机上会不会横向滚动，链接是不是点得动，证书有没有快过期。这些没人夸，但少一个都不行。</p>
+        <div class="quote">“运维这份工作，做得好的时候，是没人注意到你。”</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="work-head">
+        <h2 class="sec-title" id="work-title">我每天<em>在做的</em></h2>
+        <p class="lead">工作室的站点不少，从官网、账号中心到论坛和工具站，每一样都需要有人盯着。</p>
+      </div>
+      <ul class="duties">
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>站点上线与发布</h3>
+          <p>把页面文件部署到静态托管，确认首页、样式、图片都能正常加载，再检查一遍每个链接跳得对不对。</p>
+        </li>
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>域名与解析</h3>
+          <p>维护工作室二级域名的解析记录。改动前先核对要指向的目标，改动后立刻验证是否生效，避免有人打不开。</p>
+        </li>
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>HTTPS 与证书</h3>
+          <p>给站点开启 HTTPS，盯住证书的签发与续期状态，别让访客看到红色的不安全提示。</p>
+        </li>
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>日常巡检</h3>
+          <p>逐个站点看访问状态、加载速度和页面完整性。发现问题先复现，再判断是解析、缓存还是文件本身的原因。</p>
+        </li>
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>邮箱与账号协助</h3>
+          <p>帮工作室成员开通邮箱、处理账号中心相关的问题，保证每个人都能正常收到验证和通知邮件。</p>
+        </li>
+        <li class="duty">
+          <h3><i aria-hidden="true"></i>记录与交接</h3>
+          <p>每次改动都写清楚改了什么、为什么改。留下的记录，是让下一个人能接手的最实在的东西。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sites" class="wrap" aria-labelledby="sites-title">
+    <div class="sites">
+      <div class="site-blobs">
+        <h2 class="sec-title" id="sites-title">工作室的<em>公益站点</em></h2>
+        <p class="lead" style="margin-top:20px;max-width:30em;">这些站点大多由我一起照看，免费开放，也欢迎去逛一逛。点下面的名字可以直接打开。</p>
+      </div>
+      <div class="chips">
+        <a class="chip" href="https://www.newera2625.top/" target="_blank" rel="noopener"><b>工作室官网</b><span>newera2625.top</span></a>
+        <a class="chip" href="https://sso.newera2625.top" target="_blank" rel="noopener"><b>账号中心</b><span>SSO</span></a>
+        <a class="chip" href="https://cdn.newera2625.top" target="_blank" rel="noopener"><b>CDN 与静态托管</b></a>
+        <a class="chip" href="https://dns.newera2625.top" target="_blank" rel="noopener"><b>免费二级域名</b></a>
+        <a class="chip" href="https://api.newera2625.top" target="_blank" rel="noopener"><b>API 开放平台</b></a>
+        <a class="chip" href="https://mail.newera2625.top" target="_blank" rel="noopener"><b>电子邮箱</b></a>
+        <a class="chip" href="https://mozhu.newera2625.top" target="_blank" rel="noopener"><b>墨竹论坛</b></a>
+        <a class="chip" href="https://tools.newera2625.top" target="_blank" rel="noopener"><b>新启年工具</b></a>
+        <a class="chip" href="https://cloud.newera2625.top" target="_blank" rel="noopener"><b>云电脑</b></a>
+        <a class="chip" href="https://ai.newera2625.top" target="_blank" rel="noopener"><b>新启年 AI</b></a>
+        <a class="chip" href="https://sevenep.newera2625.top" target="_blank" rel="noopener"><b>SevenEndpoint</b><span>终端安全</span></a>
+        <a class="chip" href="https://mc.newera2625.top" target="_blank" rel="noopener"><b>MC 服务器</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap" aria-labelledby="skills-title">
+    <h2 class="sec-title" id="skills-title" style="margin-bottom:44px;">顺手的<em>工具</em></h2>
+    <div class="skills">
+      <div class="skill a">
+        <h3>运维日常</h3>
+        <p><b>Linux 命令行</b> 与服务器基础操作，<b>静态站点部署</b>，<b>CDN 与缓存</b>，<b>DNS 解析</b>，<b>HTTPS 证书</b> 配置与续期，以及访问异常时的定位和排查。</p>
+      </div>
+      <div class="skill b">
+        <h3>前端与内容</h3>
+        <p><b>HTML / CSS</b>，<b>响应式布局</b>，页面细节调整与排版整理，让内容在手机上也读得舒服。</p>
+      </div>
+      <div class="skill c">
+        <h3>协作与平台</h3>
+        <p>新启年 <b>CDN 控制台</b>、<b>账号中心 SSO</b>、<b>电子邮箱</b> 的配置与管理，配合 <b>Git</b> 做版本留痕，用 <b>截图验收</b> 确认每一次改动真的生效。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <div class="contact">
+      <h2 id="contact-title">站点有问题，<br>或者只是想聊聊？</h2>
+      <p>发现页面打不开、链接失效，或者想给工作室的站点提点建议，都可以直接写邮件给我，我会尽快看。</p>
+      <a class="mail-link" href="mailto:3627236036@qq.com">3627236036@qq.com</a>
+      <div class="links">
+        <a class="foot-link" href="https://www.newera2625.top/" target="_blank" rel="noopener">新启年工作室官网</a>
+        <a class="foot-link" href="https://tools.newera2625.top" target="_blank" rel="noopener">新启年工具</a>
+        <a class="foot-link" href="#top">回到顶部</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span class="sig">小清墨 · 新启年工作室</span>
+    <span>网站运维 · 公益站点照看中</span>
+    <span>2026</span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var portrait = document.getElementById('portrait');
+    if (!portrait) return;
+    var img = portrait.querySelector('img');
+    if (!img) return;
+    function markFallback() {
+      portrait.classList.add('is-fallback');
+    }
+    img.addEventListener('error', markFallback);
+    if (img.complete && img.naturalWidth === 0) markFallback();
+
+    var links = document.querySelectorAll('.nav-links a, .btn, .btn-ghost');
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target) target.setAttribute('tabindex', '-1');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
