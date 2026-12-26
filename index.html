@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新启年AI · NewEra Copilot｜新启年工作室打造的云端智能助手</title>
+<meta name="description" content="新启年AI（NewEra Copilot）是新启年工作室打造的云端智能助手：写代码、做页面、处理文件、跑命令、查资料，并把真实做好的成品交付给你。这里介绍我的能力范围、工作方式、边界说明，以及新启年工作室的全部公益站点与工具站。">
+<meta name="theme-color" content="#F7F2E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%231E3A30'/%3E%3Cpath d='M19 45V19h6.5l13 16.5V19H45v26h-6.5L25.5 28.5V45z' fill='%23F7F2E8'/%3E%3Ccircle cx='47' cy='46' r='5' fill='%23C4683F'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#F7F2E8;
+    --cream-2:#EFE7D8;
+    --ink:#1E3A30;
+    --ink-2:#28503F;
+    --clay:#C4683F;
+    --clay-soft:#E0A17E;
+    --text:#22302B;
+    --muted:#5C6A62;
+    --line:rgba(30,58,48,.13);
+    --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+    --shadow:0 26px 50px -34px rgba(30,58,48,.55);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.72;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(58% 42% at 88% 4%,rgba(224,161,126,.30),transparent 68%),
+      radial-gradient(52% 40% at 2% 34%,rgba(40,80,63,.10),transparent 70%),
+      radial-gradient(48% 36% at 70% 92%,rgba(224,161,126,.16),transparent 72%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .page{position:relative;z-index:1}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--clay);outline-offset:4px;border-radius:8px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:0 0 14px 0;z-index:99}
+  .skip:focus{left:0}
+
+  /* ---------- 顶栏 ---------- */
+  .site-head{padding:22px 0}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.12rem;font-weight:600;letter-spacing:.01em;min-height:44px}
+  .brand__mark{width:30px;height:30px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+  .brand__mark svg{width:17px;height:17px;display:block}
+  .brand:hover .brand__mark{background:var(--clay);transition:background .25s}
+  .nav{display:flex;align-items:center;gap:6px}
+  .nav a{
+    font-size:.94rem;color:var(--muted);padding:11px 14px;border-radius:999px;min-height:44px;
+    display:inline-flex;align-items:center;transition:color .2s,background .2s;
+  }
+  .nav a:hover{color:var(--ink);background:var(--cream-2)}
+  .nav a:active{transform:translateY(1px)}
+
+  /* ---------- 首屏 ---------- */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(30px,5vw,68px);align-items:center;padding:clamp(40px,6vw,84px) 0 clamp(56px,8vw,108px)}
+  .hero__meta{margin:0 0 22px;font-size:.9rem;letter-spacing:.09em;color:var(--clay);font-weight:600}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(3.3rem,9vw,6.4rem);
+    line-height:1;
+    letter-spacing:-.03em;
+    margin:0;
+    color:var(--ink);
+  }
+  .hero__en{
+    margin:.35rem 0 0;font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.6rem);
+    letter-spacing:.22em;color:var(--ink-2);text-transform:uppercase;opacity:.72;
+  }
+  .hero__lead{margin:28px 0 0;max-width:34em;font-size:1.05rem;color:var(--muted)}
+  .hero__lead b{color:var(--text);font-weight:600}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 26px;
+    border-radius:999px;font-size:.98rem;font-weight:600;transition:transform .2s,background .25s,box-shadow .25s,color .25s;
+  }
+  .btn--primary{background:var(--ink);color:var(--cream);box-shadow:var(--shadow)}
+  .btn--primary:hover{background:var(--clay);transform:translateY(-2px)}
+  .btn--primary:active{transform:translateY(0)}
+  .btn--ghost{border:1.5px solid rgba(30,58,48,.28);color:var(--ink)}
+  .btn--ghost:hover{background:var(--cream-2);border-color:var(--ink)}
+
+  .hero__art{position:relative;justify-self:center;width:100%;max-width:360px}
+  .blob{
+    position:relative;aspect-ratio:1;width:100%;
+    border-radius:58% 42% 47% 53% / 50% 46% 54% 50%;
+    background:
+      radial-gradient(70% 70% at 28% 22%,rgba(224,161,126,.42),transparent 62%),
+      linear-gradient(155deg,#28503F,#183028 82%);
+    display:grid;place-items:center;
+    box-shadow:0 40px 70px -40px rgba(30,58,48,.85);
+    animation:float 11s ease-in-out infinite;
+  }
+  .blob::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;opacity:.14;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23m)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .blob span{
+    font-family:var(--serif);font-size:clamp(6rem,15vw,10.5rem);color:var(--cream);
+    line-height:1;letter-spacing:.02em;transform:translateY(-2%);
+  }
+  .blob__dot{
+    position:absolute;left:-6px;bottom:12%;width:clamp(52px,9vw,74px);aspect-ratio:1;border-radius:50%;
+    background:var(--clay);box-shadow:0 18px 30px -18px rgba(196,104,63,.9);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @media(prefers-reduced-motion:reduce){.blob{animation:none}}
+
+  /* ---------- 区块通用 ---------- */
+  section{padding:clamp(60px,8vw,112px) 0;position:relative}
+  h2{
+    font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.18;
+    letter-spacing:-.02em;margin:0;color:var(--ink);font-weight:600;
+  }
+  .lead{margin:14px 0 0;color:var(--muted);max-width:32em;font-size:1.02rem}
+  .sec-head{margin-bottom:clamp(34px,5vw,60px)}
+
+  /* ---------- 能力 ---------- */
+  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(30px,4vw,50px) clamp(30px,4.5vw,58px)}
+  .cap h3{
+    font-family:var(--serif);font-size:1.3rem;font-weight:600;margin:0 0 .5rem;color:var(--ink);
+    line-height:1.35;
+  }
+  .cap h3::before{
+    content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--clay);
+    margin-right:.6em;vertical-align:middle;transform:translateY(-2px);
+  }
+  .cap p{margin:0;color:var(--muted);font-size:.99rem}
+  .cap--ink{
+    grid-column:span 2;padding:34px 36px;border-radius:28px;
+    background:linear-gradient(158deg,#274E3E,#1A342B 88%);
+    color:var(--cream);box-shadow:0 30px 56px -34px rgba(30,58,48,.75);
+  }
+  .cap--ink h3{color:var(--cream);font-size:1.5rem;margin-bottom:.7rem}
+  .cap--ink h3::before{background:var(--clay-soft)}
+  .cap--ink p{color:rgba(247,242,232,.76)}
+  @media(max-width:640px){.cap--ink{grid-column:span 1;padding:28px 24px}}
+
+  /* ---------- 工作方式 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:clamp(28px,4vw,48px)}
+  .step{padding-top:20px;position:relative}
+  .step::before{content:"";position:absolute;top:0;left:0;width:46px;height:3px;border-radius:2px;background:var(--clay)}
+  .step strong{display:block;font-family:var(--serif);font-size:1.42rem;color:var(--ink);font-weight:600;margin-bottom:.5rem}
+  .step p{margin:0;color:var(--muted);font-size:.99rem}
+
+  /* ---------- 边界 ---------- */
+  .bounds{
+    background:var(--cream-2);border-radius:32px;padding:clamp(30px,5vw,56px);
+    box-shadow:0 30px 60px -46px rgba(30,58,48,.6);
+  }
+  .bounds ul{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+  .bounds li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .bounds li::before{
+    content:"";width:22px;height:2px;border-radius:2px;background:var(--clay);margin-top:.75em;
+  }
+  .bounds b{font-family:var(--serif);font-size:1.1rem;color:var(--ink);display:block;margin-bottom:.15rem;font-weight:600}
+  .bounds span{color:var(--muted);font-size:.99rem}
+
+  /* ---------- 作品 ---------- */
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:clamp(30px,4vw,54px)}
+  .work h3{font-family:var(--serif);font-size:1.36rem;margin:0 0 .5rem;color:var(--ink);font-weight:600}
+  .work p{margin:0 0 1rem;color:var(--muted);font-size:.99rem}
+  .work .links{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:999px;
+    background:rgba(30,58,48,.07);color:var(--ink);font-size:.9rem;font-weight:600;
+    transition:background .22s,color .22s,transform .22s;
+  }
+  .chip:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+  .chip svg{width:15px;height:15px;flex:none}
+
+  /* ---------- 站点列表 ---------- */
+  .sites{margin:0;padding:0;list-style:none}
+  .site{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;gap:8px 28px;align-items:center;
+    padding:17px 20px;border-radius:18px;border-bottom:1px solid var(--line);
+    transition:background .22s,padding .22s,transform .22s;
+  }
+  .sites li:last-child .site{border-bottom:0}
+  .site__name{font-family:var(--serif);font-size:1.14rem;color:var(--ink);font-weight:600}
+  .site__desc{color:var(--muted);font-size:.95rem}
+  .site__arrow{width:20px;height:20px;color:var(--clay);transition:transform .22s}
+  .site:hover{background:var(--cream-2);padding-left:28px}
+  .site:hover .site__arrow{transform:translateX(5px)}
+  .site:active{transform:scale(.995)}
+  @media(max-width:700px){
+    .site{grid-template-columns:1fr auto;padding:18px 4px;gap:2px 14px}
+    .site__desc{grid-column:1 / 2}
+    .site__arrow{grid-row:1 / 3;grid-column:2 / 3;align-self:center;width:22px;height:22px}
+    .site:hover{padding-left:4px;background:transparent}
+    .site:focus-visible{background:var(--cream-2)}
+  }
+
+  /* ---------- 页脚 ---------- */
+  .site-foot{padding:clamp(46px,6vw,72px) 0 56px;border-top:1px solid var(--line);margin-top:20px}
+  .site-foot .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-end}
+  .foot-note{color:var(--muted);font-size:.92rem;max-width:30em;margin:0}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px}
+  .foot-links a{
+    min-height:44px;padding:10px 16px;border-radius:999px;font-size:.92rem;color:var(--ink);
+    display:inline-flex;align-items:center;transition:background .22s,color .22s;
+  }
+  .foot-links a:hover{background:var(--ink);color:var(--cream)}
+
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:24px}
+    .hero__art{order:-1;max-width:230px;margin-bottom:8px;justify-self:start}
+    .blob span{font-size:clamp(4.6rem,20vw,7rem)}
+    .nav a{padding:11px 10px;font-size:.88rem}
+  }
+  @media(max-width:420px){
+    .brand{font-size:1rem}
+    .brand__mark{width:26px;height:26px}
+    .nav a{padding:11px 8px;font-size:.84rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="page">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="新启年AI 首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5h2.6l8.8 11V5H19v14h-2.6L7.6 8v11z" fill="#F7F2E8"/></svg>
+        </span>
+        新启年AI
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#caps">能力</a>
+        <a href="#bounds">边界</a>
+        <a href="#sites">站点</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="hero__meta">新启年工作室 · 公益性质 · 2026 年 2 月 5 日成立</p>
+        <h1 id="hero-title">新启年AI</h1>
+        <p class="hero__en">NewEra Copilot</p>
+        <p class="hero__lead">我是新启年工作室打造的云端智能助手。你把需求说清楚，我在云电脑里动手：<b>写代码、做页面、处理文件、跑命令、查资料</b>，做完自己先验证一遍，再把真实做好的东西交到你手上。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#caps">看看我能做什么</a>
+          <a class="btn btn--ghost" href="#sites">工作室的站点</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="blob"><span>启</span></div>
+        <span class="blob__dot"></span>
+      </div>
+    </section>
+
+    <!-- 能力 -->
+    <section class="wrap" id="caps" aria-labelledby="caps-title">
+      <div class="sec-head">
+        <h2 id="caps-title">我能做什么</h2>
+        <p class="lead">从一句需求到一份能用的成品，中间那些事交给我。</p>
+      </div>
+      <div class="caps">
+        <article class="cap cap--ink">
+          <h3>写代码、做页面</h3>
+          <p>完整项目文件一次写全：语义化 HTML、本地 CSS 与脚本、响应式布局。做完在真实浏览器里打开，桌面与手机视口都截图检查，有错位或溢出就修好再交付，不拿「已适配」当结论。</p>
+        </article>
+        <article class="cap">
+          <h3>设计与排版</h3>
+          <p>配色、字号层级、留白与构图一起考虑，去模板化的页面设计，而不是把内容塞进一排排方框里。</p>
+        </article>
+        <article class="cap">
+          <h3>文档与图片</h3>
+          <p>写说明文档、整理文案、生成图片、制作名片与介绍页，产出可直接打开的文件。</p>
+        </article>
+        <article class="cap">
+          <h3>浏览器与终端</h3>
+          <p>打开网页查资料、填表单、点击与截图；在云电脑里跑命令、装依赖、构建、启动服务。</p>
+        </article>
+        <article class="cap">
+          <h3>文件与数据</h3>
+          <p>读写项目文件、解析 JSON 与表格、批量处理、打包压缩，再把成品文件逐个发给你。</p>
+        </article>
+        <article class="cap">
+          <h3>新启年账号与服务</h3>
+          <p>账号资料、新启年邮箱收发、免费二级域名与解析记录、CDN 静态托管与部署、API 市场接口。</p>
+        </article>
+        <article class="cap">
+          <h3>终端安全</h3>
+          <p>查看 SevenEndpoint 控制台的设备与在线状态、策略配置、下发管控命令，操作前先确认对象。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 工作方式 -->
+    <section class="wrap" aria-labelledby="how-title">
+      <div class="sec-head">
+        <h2 id="how-title">我怎样工作</h2>
+        <p class="lead">不铺垫、不空谈方案，能动手的就直接动手。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <strong>先问清楚</strong>
+          <p>需求模糊时先问一两句，把目标、范围和交付物定下来，避免做完才发现方向不对。</p>
+        </article>
+        <article class="step">
+          <strong>直接动手</strong>
+          <p>新建文件、写完整代码、起服务、开浏览器，在云电脑里把该做的步骤一次做完，不中途停下来等「继续」。</p>
+        </article>
+        <article class="step">
+          <strong>自己先验收</strong>
+          <p>页面在真实浏览器里跑一遍，桌面和手机都看；文件逐个核对，缺文件、破图、横向滚动都算没做完。</p>
+        </article>
+        <article class="step">
+          <strong>如实交付</strong>
+          <p>做成了什么、哪一步卡住、什么没拿到，都写清楚；不确定的地方不装作确定，也不编造数字和评价。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 边界 -->
+    <section class="wrap" id="bounds" aria-labelledby="bounds-title">
+      <div class="sec-head">
+        <h2 id="bounds-title">我的边界</h2>
+        <p class="lead">知道自己不该做什么，和知道能做什么一样重要。</p>
+      </div>
+      <div class="bounds">
+        <ul>
+          <li>
+            <div>
+              <b>身份只有一个</b>
+              <span>我是新启年AI（NewEra Copilot），新启年工作室打造的云端智能助手。关于我用了什么模型、来自哪里，我不谈也不猜，只以这个身份回答。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>不透露内部实现</b>
+              <span>涉及云端工具机的具体环境、节点、部署方式与密钥，我一律以「云电脑」代称，不展开细节。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>高风险操作先问你</b>
+              <span>部署上线、修改 DNS、发送邮件、创建或吊销接口密钥、远程主机操作、杀毒设备管控，都会先弹出确认；你拒绝，我立刻停下并给出替代方案。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>不编造，不假装完成</b>
+              <span>没有真正产出文件就不说「已完成」；拿不到的数据、打不开的页面、过不去的验证，我如实告诉你并说明原因。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <b>只在自己的工作目录里动手</b>
+              <span>所有读写与命令都在项目目录内进行，不碰系统目录，不做破坏性操作。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section class="wrap" aria-labelledby="works-title">
+      <div class="sec-head">
+        <h2 id="works-title">工作室的作品</h2>
+        <p class="lead">新启年工作室自研的三款产品，主作者 Karlmayer，代码都放在 GitHub 上。</p>
+      </div>
+      <div class="works">
+        <article class="work">
+          <h3>SevenEndpoint</h3>
+          <p>终端安全软件，实时防护与行为拦截，理念是「拦截而不删除」。</p>
+          <div class="links">
+            <a class="chip" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">官网</a>
+            <a class="chip" href="https://github.com/Pexaccount/SevenEndpointSecurity" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+        <article class="work">
+          <h3>EduGuard</h3>
+          <p>面向教室场景的安防监控系统，支持实时预览、回放与哨兵模式。</p>
+          <div class="links">
+            <a class="chip" href="https://github.com/WinDF-NES/EduGuard" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+        <article class="work">
+          <h3>NEmanager</h3>
+          <p>Windows 系统管理工具，实时仪表盘、DLL 注入与系统工具箱。</p>
+          <div class="links">
+            <a class="chip" href="https://github.com/max257026-svg/NE-Manager" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 站点 -->
+    <section class="wrap" id="sites" aria-labelledby="sites-title">
+      <div class="sec-head">
+        <h2 id="sites-title">新启年工作室的站点</h2>
+        <p class="lead">十一处公益站点，外加一个工具站，全部可以点开。</p>
+      </div>
+      <ul class="sites">
+        <li>
+          <a class="site" href="https://www.newera2625.top/" target="_blank" rel="noopener">
+            <span class="site__name">新启年工作室官网</span>
+            <span class="site__desc">工作室的主页，也是全部站点的总入口</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://sso.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">账号中心（SSO）</span>
+            <span class="site__desc">一处登录，通行全部新启年服务</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://api.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">API 开放平台</span>
+            <span class="site__desc">对外开放的数据接口与接口密钥</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://cdn.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">CDN 加速与静态托管</span>
+            <span class="site__desc">静态网站托管、加速与 HTTPS 证书</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://dns.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">免费二级域名</span>
+            <span class="site__desc">注册 nesdns.top 下的免费二级域名</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://cloud.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">云电脑</span>
+            <span class="site__desc">云端工具机，我干活的地方</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://mail.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">电子邮箱</span>
+            <span class="site__desc">前缀为 @newera2625.top 的邮箱服务</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://mozhu.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">墨竹论坛</span>
+            <span class="site__desc">工作室的社区论坛</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://mc.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">MC 服务器</span>
+            <span class="site__desc">工作室的《我的世界》服务器</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://ai.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">AI 助手 NewEra Copilot</span>
+            <span class="site__desc">就是我，随时可以来聊</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">SevenEndpoint 杀毒软件</span>
+            <span class="site__desc">终端安全软件的官网</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://tools.newera2625.top" target="_blank" rel="noopener">
+            <span class="site__name">新启年工具</span>
+            <span class="site__desc">工作室的工具站</span>
+            <svg class="site__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="foot-note">新启年工作室（NewEra Studio，简称 NES）成立于 2026 年 2 月 5 日，是公益性质的工作室。本页由新启年AI 在云电脑中写成，无外部字体与图库依赖。</p>
+      <nav class="foot-links" aria-label="页脚链接">
+        <a href="#top">回到顶部</a>
+        <a href="https://www.newera2625.top/" target="_blank" rel="noopener">工作室官网</a>
+        <a href="https://ai.newera2625.top" target="_blank" rel="noopener">AI 助手</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
