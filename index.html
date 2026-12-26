@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小清墨 · 新启年工作室 网站运维</title>
+<meta name="description" content="小清墨，新启年工作室（NewEra Studio）网站运维。负责工作室公益站点的部署上线、证书续期、解析变更、备份巡检与故障排查。">
+<meta name="theme-color" content="#FCF7F1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23C0664A'/><path d='M32 15c10.5 0 17 7.2 17 17s-6.5 17-17 17-17-7.2-17-17 6.5-17 17-17z' fill='%23FCF7F1'/></svg>">
+<style>
+  :root{
+    --paper:#FCF7F1;
+    --paper-2:#F5EADD;
+    --ink:#2A2521;
+    --ink-2:#6E6259;
+    --clay:#C0664A;
+    --clay-deep:#A9543A;
+    --moss:#4B6A57;
+    --gold:#D9A15F;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before,body::after{
+    content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+  }
+  body::before{
+    width:56vw;height:56vw;max-width:720px;max-height:720px;
+    top:-16vw;right:-14vw;
+    background:radial-gradient(circle at 40% 40%,rgba(224,167,94,.30),rgba(224,167,94,0) 68%);
+  }
+  body::after{
+    width:48vw;height:48vw;max-width:620px;max-height:620px;
+    bottom:-14vw;left:-16vw;
+    background:radial-gradient(circle at 60% 40%,rgba(75,106,87,.16),rgba(75,106,87,0) 70%);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 44px);margin-inline:auto}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:8px}
+
+  /* 顶部 */
+  .site-head{
+    position:sticky;top:0;z-index:20;
+    background:rgba(252,247,241,.93);
+    border-bottom:1px solid rgba(42,37,33,.06);
+  }
+  .head-in{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 0;
+  }
+  .brand{
+    font-family:var(--serif);font-size:19px;font-weight:600;text-decoration:none;
+    letter-spacing:.04em;white-space:nowrap;
+  }
+  .brand small{
+    font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink-2);
+    letter-spacing:0;margin-left:8px;
+  }
+  .nav{display:flex;gap:4px;flex-wrap:nowrap}
+  .nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+    border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink-2);
+    transition:background .25s,color .25s;
+  }
+  .nav a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav a:active{background:#EEDFCD}
+
+  /* 首屏 */
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.06fr) minmax(0,.86fr);
+    gap:clamp(24px,5vw,68px);
+    align-items:center;
+    padding:clamp(40px,6vw,84px) 0 clamp(52px,7vw,100px);
+  }
+  .role{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:15px;color:var(--ink-2);margin:0 0 8px;
+  }
+  .role::before{
+    content:"";width:9px;height:9px;border-radius:50%;
+    background:var(--clay);flex:none;
+  }
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(56px,11vw,124px);
+    line-height:.98;
+    letter-spacing:.03em;
+    font-weight:600;
+    margin:6px 0 22px;
+  }
+  .lede{
+    font-size:clamp(17px,1.6vw,19.5px);
+    color:var(--ink-2);
+    max-width:33ch;
+    margin:0 0 32px;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:0 28px;border-radius:999px;
+    font-family:inherit;font-size:16px;font-weight:500;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .22s,background .22s,box-shadow .22s,border-color .22s,color .22s;
+  }
+  .btn-primary{
+    background:var(--clay);color:#FFF8F3;
+    box-shadow:0 16px 32px -18px rgba(192,102,74,.95);
+  }
+  .btn-primary:hover{background:var(--clay-deep);transform:translateY(-2px)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+    border-color:rgba(42,37,33,.18);
+  }
+  .btn-ghost:hover{background:#FFFDFA;border-color:var(--clay);color:var(--clay-deep);transform:translateY(-2px)}
+
+  .hero-art{position:relative}
+  .halo{
+    position:absolute;inset:-14% -8% -10% -6%;
+    background:radial-gradient(circle at 62% 30%,rgba(192,102,74,.20),rgba(192,102,74,0) 62%),
+               radial-gradient(circle at 30% 80%,rgba(75,106,87,.18),rgba(75,106,87,0) 60%);
+    border-radius:50%;filter:blur(6px);
+  }
+  .arch{
+    position:relative;
+    width:min(336px,80%);
+    margin:0 6% 0 auto;
+    aspect-ratio:3/4;
+    border-radius:999px 999px 34px 34px;
+    overflow:hidden;
+    background:var(--paper-2);
+    box-shadow:0 34px 66px -34px rgba(42,37,33,.55);
+  }
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+  .art-note{
+    position:absolute;left:-2%;bottom:-4%;
+    max-width:232px;
+    background:#FFFCF8;
+    border-radius:22px;
+    padding:14px 20px;
+    font-size:14px;line-height:1.65;color:var(--ink-2);
+    box-shadow:0 22px 44px -26px rgba(42,37,33,.6);
+  }
+  .art-note strong{display:block;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:2px}
+
+  /* 区块通用 */
+  section{padding:clamp(46px,7vw,96px) 0}
+  .sec-title{
+    font-family:var(--serif);
+    font-size:clamp(30px,4.4vw,46px);
+    font-weight:600;line-height:1.24;
+    letter-spacing:.02em;
+    margin:0 0 16px;
+  }
+  .sec-sub{color:var(--ink-2);max-width:46ch;margin:0 0 34px}
+  .squiggle{display:block;width:96px;height:12px;margin:0 0 26px;color:var(--clay)}
+
+  /* 关于 */
+  .about-panel{
+    background:linear-gradient(158deg,#F8EEE2,#F3E5D6 58%,#EFE8DB);
+    border-radius:38px;
+    padding:clamp(28px,4.6vw,58px);
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    gap:clamp(22px,4vw,54px);
+  }
+  .about-panel .sec-title{margin-bottom:10px}
+  .about-panel p{margin:0 0 18px}
+  .about-panel p:last-of-type{margin-bottom:0}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .pill{
+    display:inline-block;padding:8px 17px;border-radius:999px;
+    background:rgba(75,106,87,.11);color:#3C5847;font-size:14.5px;line-height:1.4;
+  }
+
+  /* 站点列表 */
+  .sites{display:flex;flex-direction:column;gap:4px;margin-top:-6px}
+  .site{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;
+    padding:15px 20px;border-radius:20px;
+    text-decoration:none;
+    transition:background .25s,transform .25s,box-shadow .25s;
+  }
+  .site:nth-child(even){margin-left:clamp(0px,4vw,54px)}
+  .site:hover{background:#FFFDFA;transform:translateX(6px);box-shadow:0 18px 36px -28px rgba(42,37,33,.7)}
+  .site:active{background:var(--paper-2)}
+  .site-name{font-weight:600;font-size:17px;letter-spacing:.01em}
+  .site-note{flex:1 1 220px;min-width:0;color:var(--ink-2);font-size:15px}
+  .site-arrow{margin-left:auto;color:var(--clay);font-size:16px;transition:transform .25s}
+  .site:hover .site-arrow{transform:translate(2px,-2px)}
+
+  /* 作品 */
+  .work-item{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(22px,4.4vw,60px);align-items:center;
+  }
+  .work-item + .work-item{margin-top:clamp(44px,6vw,88px)}
+  .work-item.flip .work-visual{order:2}
+  .work-visual{
+    position:relative;overflow:hidden;
+    aspect-ratio:5/4;border-radius:34px;
+    box-shadow:0 34px 64px -36px rgba(42,37,33,.6);
+  }
+  .work-visual::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.46),rgba(255,255,255,0) 58%);
+  }
+  .work-visual i{
+    position:absolute;border-radius:50%;background:rgba(252,247,241,.26);
+  }
+  .work-visual i:nth-child(1){width:44%;padding-bottom:44%;top:14%;right:10%}
+  .work-visual i:nth-child(2){width:24%;padding-bottom:24%;bottom:12%;left:14%;background:rgba(252,247,241,.42)}
+  .v1{background:linear-gradient(142deg,#F0C9B4,#C0664A 74%)}
+  .v2{background:linear-gradient(150deg,#DCE7D9,#4B6A57 78%)}
+  .v3{background:linear-gradient(160deg,#F5E0C1,#BE8A54 76%)}
+  .work-name{
+    font-family:var(--serif);font-size:clamp(26px,3.2vw,36px);
+    font-weight:600;margin:0 0 12px;letter-spacing:.02em;
+  }
+  .work-text p{color:var(--ink-2);margin:0 0 18px;max-width:38ch}
+  .work-meta{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+  .work-links{display:flex;flex-wrap:wrap;gap:10px}
+  .mini-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 20px;
+    border-radius:999px;font-size:15px;text-decoration:none;
+    background:rgba(192,102,74,.10);color:var(--clay-deep);
+    transition:background .25s,color .25s,transform .25s;
+  }
+  .mini-link:hover{background:var(--clay);color:#FFF8F3;transform:translateY(-2px)}
+  .mini-link.alt{background:rgba(42,37,33,.07);color:var(--ink)}
+  .mini-link.alt:hover{background:var(--ink);color:#FFF8F3}
+
+  /* 联系 */
+  .contact-panel{
+    border-radius:42px;
+    padding:clamp(32px,5vw,76px);
+    background:linear-gradient(148deg,#FBEFE5,#F6E2D4 62%,#F4EADF);
+  }
+  .contact-panel .sec-title{margin-bottom:10px}
+  .mail-line{
+    font-family:var(--serif);
+    font-size:clamp(22px,3.4vw,38px);
+    letter-spacing:.01em;
+    color:var(--clay-deep);
+    margin:18px 0 26px;
+    word-break:break-word;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .mail-line:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .copy-status{font-size:14.5px;color:var(--moss);min-height:1.6em}
+
+  /* 页脚 */
+  .site-foot{
+    padding:44px 0 62px;
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+    color:var(--ink-2);font-size:14.5px;
+  }
+  .site-foot a{text-decoration:none;border-bottom:1px solid rgba(42,37,33,.2);padding-bottom:2px}
+  .site-foot a:hover{color:var(--clay-deep);border-color:var(--clay)}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:36px}
+    .arch{margin:0 auto;width:min(320px,74%)}
+    .hero-art{margin-bottom:38px}
+    .art-note{position:relative;left:auto;bottom:auto;margin:-40px 0 0 6px;max-width:238px}
+    .about-panel{grid-template-columns:minmax(0,1fr)}
+    .work-item{grid-template-columns:minmax(0,1fr)}
+    .work-item.flip .work-visual{order:0}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{width:min(1120px,100% - 36px)}
+    .brand small{display:none}
+    .nav{gap:0}
+    .nav a{padding:0 11px;font-size:14.5px}
+    .site:nth-child(even){margin-left:0}
+    .site{padding:14px 16px}
+    .site-note{flex-basis:100%;font-size:14.5px}
+    .site-arrow{display:none}
+    .arch{border-radius:999px 999px 28px 28px}
+    .about-panel{border-radius:30px}
+    .contact-panel{border-radius:32px}
+    .work-visual{border-radius:26px}
+    .actions .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">小清墨<small>新启年工作室 · 网站运维</small></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#sites">站点</a>
+      <a href="#work">作品</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap">
+    <section class="hero" aria-label="个人介绍">
+      <div class="hero-copy">
+        <p class="role">新启年工作室 · 网站运维</p>
+        <h1>小清墨</h1>
+        <p class="lede">把公益站点的服务器、证书、解析和备份都照看好，让每一个链接都能安安静静地打开。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:3627236036@qq.com">写信给我</a>
+          <a class="btn btn-ghost" href="#sites">看看我照看的站点</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="arch">
+          <img src="https://sso.newera2625.top/avatars/avatar_7_5ba80bfa.jpg" alt="小清墨的头像" width="336" height="448" loading="eager">
+        </div>
+        <p class="art-note">
+          <strong>日常在忙的事</strong>
+          部署上线、证书续期、解析核对、备份巡检、故障排查。
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="about" aria-labelledby="about-title">
+      <div class="about-panel">
+        <div>
+          <h2 class="sec-title" id="about-title">关于我</h2>
+          <svg class="squiggle" viewBox="0 0 96 12" fill="none" aria-hidden="true">
+            <path d="M2 8c10-8 18 4 28-2s16 6 26 0 14 4 24-1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <p class="pills" style="margin-top:6px">
+            <span class="pill">部署上线</span>
+            <span class="pill">证书续期</span>
+            <span class="pill">解析变更</span>
+            <span class="pill">备份巡检</span>
+            <span class="pill">故障排查</span>
+          </p>
+        </div>
+        <div>
+          <p>我是小清墨，在新启年工作室做网站运维。</p>
+          <p>新启年工作室（NewEra Studio）成立于 2026 年 2 月 5 日，是公益性质的工作室。官网、账号中心、API 开放平台、CDN 与静态托管、免费二级域名、云电脑、电子邮箱、墨竹论坛、MC 服务器、AI 助手这些站点，上线、变更和日常巡检大多由我盯着。</p>
+          <p>我偏爱安静的做法：页面要干净、加载要快、出错要少。所以每一处配置我都尽量写清楚、留好备注，下一次接手的人不用猜。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="sites" aria-labelledby="sites-title">
+      <h2 class="sec-title" id="sites-title">我照看的站点</h2>
+      <p class="sec-sub">工作室公开的公益站点，加上一个顺手的工具站，一共十二个。点进去都能用。</p>
+      <div class="sites">
+        <a class="site" href="https://www.newera2625.top/" target="_blank" rel="noopener">
+          <span class="site-name">新启年工作室官网</span>
+          <span class="site-note">工作室的门面，站点与产品的总入口</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://sso.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">账号中心（SSO）</span>
+          <span class="site-note">一处登录，全站通行</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://api.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">API 开放平台</span>
+          <span class="site-note">给项目用的开放接口与密钥管理</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://cdn.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">CDN 加速与静态托管</span>
+          <span class="site-note">静态站点上线、证书与加速</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://dns.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">免费二级域名</span>
+          <span class="site-note">nesdns.top 下的免费二级域名</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://cloud.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">云电脑</span>
+          <span class="site-note">随时可用的云端工具机</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://mail.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">电子邮箱</span>
+          <span class="site-note">newera2625.top 邮箱服务</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://mozhu.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">墨竹论坛</span>
+          <span class="site-note">工作室的社区与讨论</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://mc.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">MC 服务器</span>
+          <span class="site-note">一起玩的 Minecraft 服务器</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://ai.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">AI 助手（NewEra Copilot）</span>
+          <span class="site-note">新启年AI，工作室的云端智能助手</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">SevenEndpoint 杀毒软件</span>
+          <span class="site-note">终端安全，拦截而不删除</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="site" href="https://tools.newera2625.top" target="_blank" rel="noopener">
+          <span class="site-name">新启年工具</span>
+          <span class="site-note">顺手的在线小工具集合</span>
+          <span class="site-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="sec-title" id="work-title">工作室的作品</h2>
+      <p class="sec-sub">三款自研产品，主作者是 Karlmayer。我负责它们官网与文档站点的上线和运行。</p>
+
+      <article class="work-item">
+        <div class="work-visual v1" aria-hidden="true"><i></i><i></i></div>
+        <div class="work-text">
+          <h3 class="work-name">SevenEndpoint</h3>
+          <p>终端安全软件，实时防护与行为拦截，理念是「拦截而不删除」。</p>
+          <p class="work-meta">主作者 Karlmayer</p>
+          <div class="work-links">
+            <a class="mini-link" href="https://sevenep.newera2625.top" target="_blank" rel="noopener">打开官网 ↗</a>
+            <a class="mini-link alt" href="https://github.com/Pexaccount/SevenEndpointSecurity" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item flip">
+        <div class="work-visual v2" aria-hidden="true"><i></i><i></i></div>
+        <div class="work-text">
+          <h3 class="work-name">EduGuard</h3>
+          <p>面向教室场景的安防监控系统，支持实时预览、回放与哨兵模式。</p>
+          <p class="work-meta">主作者 Karlmayer</p>
+          <div class="work-links">
+            <a class="mini-link" href="https://github.com/WinDF-NES/EduGuard" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-visual v3" aria-hidden="true"><i></i><i></i></div>
+        <div class="work-text">
+          <h3 class="work-name">NEmanager</h3>
+          <p>Windows 系统管理工具，带实时仪表盘、DLL 注入与系统工具箱。</p>
+          <p class="work-meta">主作者 Karlmayer</p>
+          <div class="work-links">
+            <a class="mini-link" href="https://github.com/max257026-svg/NE-Manager" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <h2 class="sec-title" id="contact-title">有话想说，或者站点出了状况</h2>
+        <p class="sec-sub" style="margin-bottom:0">直接写信，说清站点和时间，我会尽快回。</p>
+        <a class="mail-line" href="mailto:3627236036@qq.com">3627236036@qq.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:3627236036@qq.com">发邮件给我</a>
+          <button class="btn btn-ghost" type="button" id="copy-mail">复制邮箱地址</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="wrap site-foot">
+  <span>小清墨 · 新启年工作室 网站运维</span>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-mail');
+    var status = document.getElementById('copy-status');
+    var mail = '3627236036@qq.com';
+    var timer = null;
+
+    function report(text) {
+      status.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { status.textContent = ''; }, 2400);
+    }
+
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = mail;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mail).then(function () {
+            report('已复制到剪贴板');
+          }).catch(function () {
+            report(fallbackCopy() ? '已复制到剪贴板' : '复制失败，请手动选择邮箱地址');
+          });
+        } else {
+          report(fallbackCopy() ? '已复制到剪贴板' : '复制失败，请手动选择邮箱地址');
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
