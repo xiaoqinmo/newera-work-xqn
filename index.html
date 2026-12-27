@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新启年 Windows 云电脑实测</title>
+<meta name="description" content="在 Windows 云电脑上完成的一次单页静态站点实测：开机即用、内置预览直连、文件直接交付。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a class="brand" href="#top">NES <span>/</span> 实测记录</a>
+  <p class="stamp">Windows 云电脑 · 2026</p>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">单页实测 · 静态站点</p>
+      <h1 id="page-title" class="reveal"><span class="line">新启年</span><span class="line">Windows</span><span class="line">云电脑实测</span></h1>
+      <p class="lead reveal">一台开箱就在跑的 Windows 机器：桌面、浏览器与内置预览随机器就绪，页面文件写完刷新即见，交付时直接生成下载链接。</p>
+      <div class="actions reveal">
+        <button id="run-check" class="action" type="button" aria-describedby="readout-status">开始一次自检</button>
+        <p class="action-note">点击后立即核对标题、卡片与本地样式是否就位，再次点击回到待机。</p>
+      </div>
+    </div>
+
+    <aside class="panel reveal" aria-label="自检读数">
+      <div class="panel__head">
+        <span>自检读数</span>
+        <span id="readout-time" class="mono">--:--:--</span>
+      </div>
+      <dl class="panel__rows">
+        <div class="row">
+          <dt>状态</dt>
+          <dd id="readout-status" class="value" role="status" aria-live="polite">待机</dd>
+        </div>
+        <div class="row">
+          <dt>通过项</dt>
+          <dd id="readout-passed" class="value mono">0 / 3</dd>
+        </div>
+        <div class="row">
+          <dt>耗时</dt>
+          <dd id="readout-cost" class="value mono">—</dd>
+        </div>
+      </dl>
+      <p class="panel__foot">核对对象：页面标题、三张要点卡片、本地样式表。</p>
+    </aside>
+  </section>
+
+  <section class="points" aria-labelledby="points-title">
+    <div class="points__head">
+      <h2 id="points-title">三条实测要点</h2>
+      <p>从开机到交付，中间没有多余的安装步骤。</p>
+    </div>
+
+    <ol class="cards">
+      <li class="card reveal">
+        <span class="card__index" aria-hidden="true">01</span>
+        <p class="card__metric">0 次安装</p>
+        <h3>开机即用</h3>
+        <p class="card__text">桌面、浏览器与预览服务随机器一起就绪，中文显示正常，写完文件刷新就能看到结果。</p>
+      </li>
+      <li class="card reveal">
+        <span class="card__index" aria-hidden="true">02</span>
+        <p class="card__metric">1 次刷新</p>
+        <h3>内置预览直连</h3>
+        <p class="card__text">静态页面由内置预览服务托管工作目录，桌面和手机两种视口都能当场验收版式。</p>
+      </li>
+      <li class="card reveal">
+        <span class="card__index" aria-hidden="true">03</span>
+        <p class="card__metric">3 个文件</p>
+        <h3>文件直接带走</h3>
+        <p class="card__text">页面、样式、脚本同处一个目录，发布后生成可直接下载的链接，换台机器也能打开。</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>© 2026 新启年工作室 NewEra Studio · 新启年 Windows 云电脑实测</p>
+  <p class="site-foot__sub">本页为静态演示，读数来自本次实测的即时核对。</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
