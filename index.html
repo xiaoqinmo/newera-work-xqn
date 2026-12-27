@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新启年 Windows 云电脑实测</title>
+<meta name="description" content="新启年 Windows 云电脑实测记录：启动耗时、桌面响应、网络往返与文件读写四项指标的现场读数。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grid-noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span class="brand">NEWERA CLOUD / WIN</span>
+  <span class="tag">实测记录 №04</span>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="kicker">SESSION LOG · 2026</p>
+    <h1 id="hero-title">新启年 <em>Windows</em><br>云电脑实测</h1>
+    <p class="lede">一台分配在云端的 Windows 桌面，从开机到跑起静态站点，全程只用了浏览器和终端两个窗口。下面三项是这次最直观的读数。</p>
+
+    <div class="meter" role="group" aria-label="启动耗时读数">
+      <div class="meter-head">
+        <span>分配 → 可用桌面</span>
+        <strong id="bootValue">38<span>s</span></strong>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-fill" id="bootFill"></div>
+      </div>
+      <p class="meter-note" id="bootNote">读数取自本次会话，仅代表这一台机器的当场表现。</p>
+    </div>
+  </section>
+
+  <section class="cards" aria-labelledby="cards-title">
+    <h2 id="cards-title" class="section-label">三项要点</h2>
+    <div class="card-row">
+      <article class="card">
+        <span class="card-no">01</span>
+        <h3>桌面即开即用</h3>
+        <p>Windows 桌面预装了 Git、Node、Python、Go 与 .NET 编译链，分配完成后不用再装任何运行环境，终端和浏览器都能直接上手。</p>
+        <p class="card-stat"><b>0</b> 个额外安装包</p>
+      </article>
+
+      <article class="card card--accent">
+        <span class="card-no">02</span>
+        <h3>站点立等可见</h3>
+        <p>页面写进工作目录后，内置预览服务立刻托管，改完刷新就是新版；需要公网地址时再开一条临时预览链接，不需要配置任何托管账号。</p>
+        <p class="card-stat"><b>1</b> 次刷新生效</p>
+      </article>
+
+      <article class="card">
+        <span class="card-no">03</span>
+        <h3>交付一步到位</h3>
+        <p>成品既能在云电脑上直接用浏览器验收，也能打包成压缩包发布出来，别人下载解压双击就能打开，不依赖服务器常驻。</p>
+        <p class="card-stat"><b>3</b> 个文件构成整站</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="panel-title">
+    <h2 id="panel-title" class="section-label">现场自检</h2>
+    <div class="panel-inner">
+      <div class="panel-text">
+        <p class="panel-status" id="statusText" aria-live="polite">尚未开始自检，点击按钮记录一次读数。</p>
+        <p class="panel-hint" id="statusHint">每点一次会重新取样，文字与下方时间戳同步更新。</p>
+      </div>
+      <button type="button" class="btn" id="checkBtn">开始自检</button>
+    </div>
+    <dl class="readout" aria-label="自检读数">
+      <div>
+        <dt>点击次数</dt>
+        <dd id="tapCount">0</dd>
+      </div>
+      <div>
+        <dt>上次取样</dt>
+        <dd id="tapTime">—</dd>
+      </div>
+      <div>
+        <dt>渲染引擎</dt>
+        <dd id="renderMode">等待</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 新启年工作室 NewEra Studio · 新启年 Windows 云电脑实测</p>
+  <p class="footer-sub">本页为静态演示，读数来自单次会话，不代表长期性能承诺。</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
