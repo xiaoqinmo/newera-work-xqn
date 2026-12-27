@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新启年 Windows 云电脑实测</title>
+<meta name="description" content="新启年 Windows 云电脑实测记录：交付即用、原生工具链、浏览器与公网预览三步验收。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <span class="mark" aria-hidden="true">NES</span>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#cards">要点</a>
+      <a href="#probe">实测</a>
+      <a href="#foot">版权</a>
+    </nav>
+    <span class="topbar__meta">WIN / 实测记录 01</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero__kicker">云电脑 · 现场记录</p>
+    <h1 id="hero-title">新启年 <span class="hero__thin">Windows</span><br>云电脑实测</h1>
+    <p class="hero__lede">一台开箱即用的 Windows 云端桌面：分配完成就能写文件、跑命令、编译 EXE、起服务，再用浏览器自己验收一遍。</p>
+    <div class="hero__figure" aria-hidden="true">
+      <span class="hero__num">01</span>
+      <span class="hero__rule"></span>
+      <span class="hero__tag">实测<br>现场</span>
+    </div>
+  </section>
+
+  <section class="cards" id="cards" aria-label="实测要点">
+    <article class="card">
+      <span class="card__idx">01</span>
+      <h2 class="card__title">交付即用</h2>
+      <p class="card__text">工作目录一次分配到位，附件、构建产物、截图各归其位；不用装桌面依赖，系统字体与中文排版开箱就能看。</p>
+      <p class="card__foot">开机 → 可用</p>
+    </article>
+    <article class="card card--lift">
+      <span class="card__idx">02</span>
+      <h2 class="card__title">原生工具链</h2>
+      <p class="card__text">Git Bash、PowerShell、cmd 三种壳随时切换；python3、node、go、dotnet 与 C# 编译器 csc.exe 都已就位，静态页到 EXE 都能落地。</p>
+      <p class="card__foot">写码 → 编译 → 运行</p>
+    </article>
+    <article class="card">
+      <span class="card__idx">03</span>
+      <h2 class="card__title">自己验收</h2>
+      <p class="card__text">内置预览托管静态站点，改完刷新即见；真实浏览器桌面与手机双视口截图，再映射一条公网链接，把结果直接交到手上。</p>
+      <p class="card__foot">预览 → 截图 → 发布</p>
+    </article>
+  </section>
+
+  <section class="probe" id="probe" aria-labelledby="probe-title">
+    <div class="probe__head">
+      <h2 id="probe-title">点一下，跑一遍实测</h2>
+      <p>按钮会记录本次点击状态，文字随结果变化。</p>
+    </div>
+    <div class="probe__panel">
+      <button class="btn" id="probeBtn" type="button">开始实测</button>
+      <p class="probe__readout" id="probeOut" role="status" aria-live="polite">待机：尚未开始</p>
+    </div>
+    <dl class="probe__stats">
+      <div><dt>系统</dt><dd>Windows</dd></div>
+      <div><dt>默认壳</dt><dd>Git Bash</dd></div>
+      <div><dt>验收方式</dt><dd>浏览器双视口</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="foot__brand">新启年工作室 <span>NewEra Studio</span></p>
+  <p class="foot__copy">© 2026 新启年工作室 NewEra Studio · 保留所有权利</p>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
