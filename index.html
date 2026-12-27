@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新启年 Windows 云电脑实测</title>
+<meta name="description" content="新启年 Windows 云电脑实测记录：环境就绪、双通道操作、会话连续作业三组读数。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="回到页首">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">NEWERA&nbsp;CLOUD</span>
+    <span class="brand-sub">实测记录 / 001</span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="#cards">要点</a>
+    <a href="#log">记录</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>WINDOWS 云电脑 · 通电读数</p>
+    <h1 id="hero-title">
+      <span class="line">新启年</span>
+      <span class="line line-indent">Windows</span>
+      <span class="line line-accent">云电脑实测</span>
+    </h1>
+    <p class="lede">一台开机即用的 Windows 云电脑：终端、浏览器、桌面窗口三条通道同时在线，命令与预览在同一块屏幕里跑通。下面是本轮实测的三组读数。</p>
+
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" id="runBtn" aria-live="polite">开始实测</button>
+      <span class="btn-note" id="runNote">当前状态：待机</span>
+    </div>
+
+    <dl class="readout" aria-label="实时读数">
+      <div class="readout-item">
+        <dt>通道</dt>
+        <dd><span id="statChannels">3</span><small>/3 在线</small></dd>
+      </div>
+      <div class="readout-item">
+        <dt>实测轮次</dt>
+        <dd><span id="statRuns">0</span><small>次</small></dd>
+      </div>
+      <div class="readout-item">
+        <dt>页面响应</dt>
+        <dd><span id="statPing">--</span><small>ms</small></dd>
+      </div>
+      <div class="readout-item">
+        <dt>时钟</dt>
+        <dd><span id="statClock">--:--:--</span><small>UTC+8</small></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="cards" id="cards" aria-labelledby="cards-title">
+    <div class="section-head">
+      <h2 id="cards-title">三组要点</h2>
+      <p>每一项都来自本轮真实操作，没有演示数据。</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card-index">01</span>
+        <h3>开箱即用的工具链</h3>
+        <p>终端里直接可用 ssh、curl、git、jq、zip，以及 python3、node、go、dotnet 与 C# 编译器。项目目录一创建就能写代码、编译、跑脚本，不需要再装基础依赖。</p>
+        <ul class="tags" aria-label="已就绪工具">
+          <li>python3</li>
+          <li>node</li>
+          <li>go</li>
+          <li>dotnet</li>
+          <li>csc</li>
+          <li>git</li>
+        </ul>
+      </article>
+
+      <article class="card card-offset">
+        <span class="card-index">02</span>
+        <h3>浏览器与桌面双通道</h3>
+        <p>静态页面由内置预览服务直接托管，改完文件刷新就能看到效果；需要原生窗口时，桌面工具负责启动 EXE 并只截取应用窗口，画面干净，不带桌面和任务栏。</p>
+        <ul class="tags" aria-label="操作通道">
+          <li>内置预览</li>
+          <li>真实浏览器</li>
+          <li>桌面窗口</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="card-index">03</span>
+        <h3>一次会话连续作业</h3>
+        <p>终端会话可以复用，目录和状态一路保留；长期运行的服务放到后台启动，立刻返回进程号与日志路径，随后就能在浏览器里访问验证。整条链路不中断。</p>
+        <ul class="tags" aria-label="会话特性">
+          <li>会话复用</li>
+          <li>后台服务</li>
+          <li>日志可查</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="log" id="log" aria-labelledby="log-title">
+    <div class="section-head">
+      <h2 id="log-title">实测记录</h2>
+      <p>按时间顺序记录本轮操作，点击上方按钮会追加一条。</p>
+    </div>
+    <ol class="log-list" id="logList">
+      <li><time>00:01</time><span>云电脑就绪，项目目录建立完成。</span></li>
+      <li><time>00:02</time><span>写入页面、样式与交互三个文件。</span></li>
+      <li><time>00:03</time><span>浏览器打开内置预览，标题与按钮渲染正常。</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="copyright">© 2026 新启年工作室（NewEra Studio）· 保留所有权利</p>
+    <p class="footer-meta">新启年 Windows 云电脑实测 · 公益性质 · 本站为静态演示页</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
