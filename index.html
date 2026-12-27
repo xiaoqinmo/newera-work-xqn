@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEWERA Design Draft — Build fast. Ship clean.</title>
+<meta name="description" content="A dark, blueprint-framed single page built from the NewEra design draft: ink-blue ground, electric border, three cards, one primary action.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="NewEra Design Draft home">
+    <svg class="brand-mark" viewBox="0 0 28 28" role="img" aria-hidden="true">
+      <rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 20V8l12 12V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+    </svg>
+    <span class="brand-text">NEWERA<em>DESIGN DRAFT</em></span>
+  </a>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="#cards">Cards</a>
+    <a href="#specs">Specs</a>
+    <a href="#action">Action</a>
+  </nav>
+
+  <span class="tag" aria-label="Version">DRAFT 01</span>
+</header>
+
+<main>
+  <section class="frame" aria-labelledby="hero-title">
+    <div class="frame-rail">
+      <span>01 / HERO</span>
+      <span class="rail-line" aria-hidden="true"></span>
+      <span>INK · BLUE</span>
+    </div>
+
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Design draft, rebuilt as a responsive page</p>
+
+    <h1 id="hero-title">Build fast.<br><span class="thin">Ship clean.</span></h1>
+
+    <p class="lede">
+      One ink-blue ground, one electric frame, three cards, a single primary action.
+      Everything below inherits the same six tokens — colour, type, radius, grid, motion, depth —
+      so the draft stays a draft, and the build stays honest.
+    </p>
+
+    <ol class="cards" id="cards">
+      <li class="card">
+        <span class="card-idx" aria-hidden="true">A</span>
+        <h2 class="card-title">Colour</h2>
+        <p class="card-body">Ink-blue page under a slightly lifted surface bar. Electric blue is reserved for the frame, the marker and the one action.</p>
+        <dl class="card-meta">
+          <div><dt>Page</dt><dd>#0E141E</dd></div>
+          <div><dt>Accent</dt><dd>#3B7BF6</dd></div>
+        </dl>
+      </li>
+      <li class="card">
+        <span class="card-idx" aria-hidden="true">B</span>
+        <h2 class="card-title">Type</h2>
+        <p class="card-body">A tight grotesque headline set large enough to anchor the frame, paired with monospace labels that read like instrument tags.</p>
+        <dl class="card-meta">
+          <div><dt>Display</dt><dd>88 / 0.95</dd></div>
+          <div><dt>Body</dt><dd>16 / 1.65</dd></div>
+        </dl>
+      </li>
+      <li class="card">
+        <span class="card-idx" aria-hidden="true">C</span>
+        <h2 class="card-title">Motion</h2>
+        <p class="card-body">One choreographed entrance, staggered by 180ms. Hover lifts a card by two pixels and sharpens its border — nothing else moves.</p>
+        <dl class="card-meta">
+          <div><dt>Step</dt><dd>180 ms</dd></div>
+          <div><dt>Ease</dt><dd>cubic-bezier</dd></div>
+        </dl>
+      </li>
+    </ol>
+
+    <div class="action" id="action">
+      <button class="btn-primary" id="copyToken" type="button" aria-describedby="btn-note">
+        <span class="btn-label">PRIMARY BUTTON</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+      <p class="btn-note" id="btn-note">Copies the accent token <code>#3B7BF6</code> to your clipboard.</p>
+    </div>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specs-title">
+    <h2 class="specs-title" id="specs-title">Tokens behind the frame</h2>
+    <dl class="spec-list">
+      <div class="spec">
+        <dt>Surface</dt>
+        <dd><span class="swatch sw-page"></span>#0E141E</dd>
+      </div>
+      <div class="spec">
+        <dt>Panel</dt>
+        <dd><span class="swatch sw-surface"></span>#182033</dd>
+      </div>
+      <div class="spec">
+        <dt>Text</dt>
+        <dd><span class="swatch sw-text"></span>#EAF0FB</dd>
+      </div>
+      <div class="spec">
+        <dt>Muted</dt>
+        <dd><span class="swatch sw-muted"></span>#93A1BD</dd>
+      </div>
+      <div class="spec">
+        <dt>Accent</dt>
+        <dd><span class="swatch sw-accent"></span>#3B7BF6</dd>
+      </div>
+      <div class="spec">
+        <dt>Border</dt>
+        <dd><span class="swatch sw-border"></span>1.5 px solid</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>NEWERA DESIGN DRAFT — single-page layout study.</p>
+  <p class="footer-meta"><span>Grid 1200</span><span>Radius 4</span><span>Step 8</span></p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyToken');
+  var label = btn.querySelector('.btn-label');
+  var note = document.getElementById('btn-note');
+  var timer = null;
+
+  function flash(text) {
+    label.textContent = text;
+    btn.classList.add('is-done');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      label.textContent = 'PRIMARY BUTTON';
+      btn.classList.remove('is-done');
+    }, 1800);
+  }
+
+  btn.addEventListener('click', function () {
+    var token = '#3B7BF6';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(token).then(function () {
+        flash('COPIED #3B7BF6');
+        note.textContent = 'Accent token copied — paste it anywhere.';
+      }).catch(function () {
+        flash('TOKEN #3B7BF6');
+        note.textContent = 'Clipboard blocked by the browser. Accent token: #3B7BF6';
+      });
+    } else {
+      flash('TOKEN #3B7BF6');
+      note.textContent = 'Clipboard unavailable. Accent token: #3B7BF6';
+    }
+  });
+
+  var bar = document.getElementById('topbar');
+  var onScroll = function () {
+    bar.classList.toggle('is-stuck', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
